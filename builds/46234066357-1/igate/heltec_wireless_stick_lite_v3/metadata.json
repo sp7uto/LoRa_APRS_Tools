@@ -1,0 +1,15 @@
+{
+  "project": "igate",
+  "target": "heltec_wireless_stick_lite_v3",
+  "label": "Heltec Wireless Stick Lite V3",
+  "chip": "esp32s3",
+  "flashMB": 8,
+  "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
+  "factorySHA256": "bdc9cce3a61d52711705bd4d559a5da5052b15a2a75f59a0c4ad249e2af1a942",
+  "otaSHA256": "34cc1514498bdb40988c250af089ad1cefda2df567b6477cca062810dcbcef67",
+  "bytes": 4128768,
+  "spiffsOffset": 3997696,
+  "otaSlot": true,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32-S3"
+}
