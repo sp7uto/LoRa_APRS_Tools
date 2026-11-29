@@ -38,7 +38,7 @@
 <output id="trackerStatus" role="status"></output></section>
 <div id="trackerEdit" hidden><section><h2 data-pl="Edycja konfiguracji Trackera" data-en="Edit tracker configuration">Edycja konfiguracji Trackera</h2><p id="trackerSource"></p><div class="buttons"><button type="button" id="trackerUpgrade" data-pl="Uzupełnij brakujące pola" data-en="Fill missing fields">Uzupełnij brakujące pola</button><button type="button" id="trackerReset" data-pl="Cofnij zmiany" data-en="Reset changes">Cofnij zmiany</button><button type="button" id="trackerKiss">BLE / KISS · NMEA OFF</button></div><div id="trackerMigration" hidden><p class="notice" data-pl="Migracja do forka: trzy istniejące profile i wszystkie inne pola pozostaną bez zmian. Dodaj czwarty profil świadomie." data-en="Fork migration preserves all three existing profiles and other fields. Explicitly add a fourth profile.">Migracja do forka: trzy istniejące profile i wszystkie inne pola pozostaną bez zmian. Dodaj czwarty profil świadomie.</p><label><span data-pl="Dodawany profil" data-en="Profile to append">Dodawany profil</span><select id="trackerAppendRole"><option value="train">🚆 Pociąg / Train (-6)</option><option value="bike">Rower / Bicycle (-4)</option><option value="runner">Biegacz / Runner (-7)</option><option value="car">Samochód / Car (-9)</option></select></label><button type="button" id="trackerAppend">Dodaj profil / Append profile</button></div><p id="trackerTargetMismatch" class="notice" hidden></p>
 <p data-pl="Profil aplikacji nie zmienia beaconów, RF ani GPS. BLE nie ma tu dodatkowej kontroli dostępu; aplikacja może inicjować transmisje. Niezależna blokada TCP z forka iGate nie istnieje w oryginalnym trackerze." data-en="App preset does not alter beacons, RF or GPS. BLE has no added access control here; app can originate transmissions. The iGate fork TCP injection guard is not in upstream tracker firmware.">Profil aplikacji nie zmienia beaconów, RF ani GPS. BLE nie ma tu dodatkowej kontroli dostępu; aplikacja może inicjować transmisje.</p></section>
-<div id="trackerFields"></div>
+<section id="trackerRfOverview"><h2 data-pl="Kontrola profili radiowych" data-en="RF profile check">Kontrola profili radiowych</h2><p data-pl="Wartości są odczytywane bezpośrednio z JSON. Poprawnych profili nie trzeba otwierać ani edytować. Kontrola dotyczy zgodności parametrów z wybraną płytką, nie pozwolenia na nadawanie." data-en="Values come directly from JSON. Valid profiles need no editing. Checks concern selected board compatibility, not authorization to transmit.">Wartości są odczytywane bezpośrednio z JSON. Poprawnych profili nie trzeba otwierać ani edytować. Kontrola dotyczy zgodności parametrów z wybraną płytką, nie pozwolenia na nadawanie.</p><div id="trackerRfRows"></div></section><div id="trackerFields"></div>
 <section><h2 data-pl="Sprawdź zmiany i eksportuj" data-en="Review and export">Sprawdź zmiany i eksportuj</h2><label class="check"><input id="trackerConfirm" type="checkbox"><span data-pl="Potwierdzam wszystkie profile RF, pasmo i GPS płytki, antenę, uprawnienia oraz bezpieczeństwo BLE i GPIO." data-en="I confirm all RF profiles, hardware band/GPS, antenna, authorization, BLE and GPIO safety.">Potwierdzam wszystkie profile RF, pasmo i GPS płytki, antenę, uprawnienia oraz bezpieczeństwo BLE i GPIO.</span></label><pre id="trackerDiff"></pre><output id="trackerResult" role="status"></output><div class="buttons"><button type="button" id="trackerReview" class="primary" data-pl="Sprawdź konfigurację" data-en="Validate configuration">Sprawdź konfigurację</button><button type="button" id="trackerDownload" disabled data-pl="Pobierz JSON Trackera" data-en="Download tracker JSON">Pobierz JSON Trackera</button></div><p class="muted" data-pl="Zrób kopię urządzenia przed Restore i Save. JSON zawiera jawne hasła. Nie udostępniaj pliku." data-en="Back up device before Restore and Save. JSON includes plaintext passwords; keep private.">Zrób kopię urządzenia przed Restore i Save. JSON zawiera jawne hasła. Nie udostępniaj pliku.</p></section></div>
 <p><a href="https://github.com/richonguzman/LoRa_APRS_Tracker" target="_blank" rel="noopener noreferrer">CA2RXU original Tracker</a> · <a href="https://lora-aprs.pl/aplikacja-android" target="_blank" rel="noopener noreferrer">LoRa APRS Android</a></p></div>
 <p><a href="https://sp7uto.github.io/LoRa_APRS_Tools/web-installer/" target="_blank" rel="noopener noreferrer">Web Installer iGate / Tracker — USB</a> · <a href="https://github.com/sp7uto/LoRa_APRS_Tracker/wiki">Tracker Wiki</a></p><footer><p><a href="https://github.com/sp7uto/LoRa_APRS_iGate/wiki" target="_blank" rel="noopener noreferrer">Wiki PL/EN</a> · <a href="https://github.com/richonguzman/LoRa_APRS_iGate" target="_blank" rel="noopener noreferrer">CA2RXU original firmware</a></p><small>Experimental SP7UTO fork · GPL-3.0-or-later · No telemetry.</small></footer>
@@ -387,6 +387,11 @@ function trackerAppendProfile(c,role){
  trackerRequire(!c.beacons.some(b=>String(b.callsign).toUpperCase()===call),"Callsign already present / Znak już istnieje; wybierz inny profil");
  c.beacons.push({...TRACKER_DEFAULTS.beacons[0],callsign:call,symbol:p.symbol,overlay:"/",smartBeaconSetting:p.setting,profileLabel:p.label});return c;
 }
+function trackerRfValid(r,board){
+ if(!trackerRecord(r))return false;
+  const freq=r.frequency,band=board==="other"?((freq>=430000000&&freq<=440000000)||(freq>=863000000&&freq<=870000000)||(freq>=902000000&&freq<=928000000)):(freq>=430000000&&freq<=440000000);
+ return Number.isInteger(freq)&&band&&[5,6,7,8,9,10,11,12].includes(r.spreadingFactor)&&[5,6,7,8].includes(r.codingRate4)&&[62500,125000,250000,500000].includes(r.signalBandwidth)&&Number.isInteger(r.power)&&r.power>=2&&r.power<=22;
+}
 function trackerValidate(c,board,confirmed,count=c?.beacons?.length){
  trackerShape(c);trackerRequire(c.beacons.length===trackerFirmware(count).beaconCount,"Profile count does not match target firmware / Liczba profili niezgodna z firmware");trackerRequire(confirmed===true,"Confirm RF/hardware settings / Potwierdź ustawienia RF i sprzętu");
  trackerRequire(["v3gps","v3tnc","other"].includes(board),"Select board");
@@ -400,8 +405,7 @@ function trackerValidate(c,board,confirmed,count=c?.beacons?.length){
  }
  for(let i=0;i<4;i++){
   const r=c.lora[i];typeCheck(r,TRACKER_DEFAULTS.lora[i],"lora."+i);
-  const freq=r.frequency,band=board==="other"?((freq>=430000000&&freq<=440000000)||(freq>=863000000&&freq<=870000000)||(freq>=902000000&&freq<=928000000)):(freq>=430000000&&freq<=440000000);
-  trackerRequire(Number.isInteger(freq)&&band&&[5,6,7,8,9,10,11,12].includes(r.spreadingFactor)&&[5,6,7,8].includes(r.codingRate4)&&[62500,125000,250000,500000].includes(r.signalBandwidth)&&Number.isInteger(r.power)&&r.power>=2&&r.power<=22,"Invalid RF profile / Błędny profil LoRa "+(i+1)+" (check board/band)");
+  trackerRequire(trackerRfValid(r,board),"Invalid RF profile / Błędny profil LoRa "+(i+1)+" (check board/band)");
  }
  if(c.other){for(const k of ["nonSmartBeaconRate","standingUpdateTime","rememberStationTime","sendCommentAfterXBeacons"])if(trackerOwn(c.other,k))trackerRequire(Number.isInteger(c.other[k])&&c.other[k]>=1&&c.other[k]<=1440,"Invalid "+k);if(trackerOwn(c.other,"path"))trackerRequire(c.other.path===""||/^[A-Z0-9-]+(?:,[A-Z0-9-]+)*$/.test(c.other.path),"Invalid APRS path");}
  if(board==="v3tnc")trackerRequire(c.other?.disableGPS===true,"TNC board: disable GPS / Wyłącz GPS");
@@ -413,7 +417,7 @@ function trackerValidate(c,board,confirmed,count=c?.beacons?.length){
  if(c.pttTrigger?.active)trackerRequire(Number.isInteger(c.pttTrigger.io_pin)&&c.pttTrigger.io_pin>=0&&c.pttTrigger.io_pin<=48&&[c.pttTrigger.preDelay,c.pttTrigger.postDelay].every(x=>Number.isInteger(x)&&x>=0&&x<=5000),"Invalid PTT GPIO/delay");
  return c;
 }
-if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,trackerFill,trackerBuild,trackerValidate,trackerKiss,trackerFirmware,trackerAppendProfile};
+if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,trackerFill,trackerBuild,trackerValidate,trackerKiss,trackerFirmware,trackerAppendProfile,trackerRfValid};
 </script><script>
 (()=>{
  const el=id=>document.getElementById(id);
@@ -421,9 +425,39 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
  const text=(tag,v)=>{const n=document.createElement(tag);n.textContent=v;return n};
  const invalidate=()=>{ready=false;el("trackerDownload").disabled=true;el("trackerConfirm").checked=false;el("trackerResult").textContent=""};
  const diff=()=>{if(!working)return;el("trackerDiff").textContent=diffConfig(baseline,working).map(x=>x.path+": "+safeDiffValue(x.before,x.path)+" → "+safeDiffValue(x.after,x.path)).join("\n")||"Bez zmian / No changes"};
- const dirty=()=>{invalidate();diff();targetInfo()};
+ const dirty=()=>{invalidate();diff();targetInfo();rfOverview()};
  const option=(v,l)=>new Option(l,String(v));
  const labels={callsign:"Callsign / Znak",symbol:"Symbol",overlay:"Overlay",micE:"Mic-E",comment:"Comment / Komentarz",status:"Status",profileLabel:"Profile label / Nazwa",smartBeaconActive:"SmartBeaconing",smartBeaconSetting:"SmartBeacon profile / Profil",gpsEcoMode:"GPS Eco Mode",frequency:"Frequency / Hz",spreadingFactor:"SF",codingRate4:"CR4",signalBandwidth:"BW / Hz",power:"Power / dBm",active:"Active / Włączony",deviceName:"Bluetooth device name",useBLE:"Bluetooth type",useKISS:"Protocol",sendNMEA:"GPS NMEA",disableGPS:"Disable GPS",nonSmartBeaconRate:"Fixed beacon interval / min",standingUpdateTime:"Standing update / min",sendAltitude:"Altitude",cadActive:"CAD",path:"APRS Path",sleepVoltage:"Sleep voltage / V"};
+ function rfOverview(){
+  const root=el("trackerRfRows");root.replaceChildren();if(!working)return;
+  const board=el("trackerBoard").value;
+  working.lora.forEach((r,i)=>{
+   const row=text("div","");row.className="network";
+   const ok=trackerRfValid(r,board);
+   row.append(text("strong","LoRa "+(i+1)+" — "+(ok?"OK":"⚠ Check board/band / Sprawdź pasmo i parametry")),
+    text("p",String(r.frequency??"—")+" Hz · SF"+(r.spreadingFactor??"—")+" · CR4/"+(r.codingRate4??"—")+" · BW "+(r.signalBandwidth??"—")+" Hz · "+(r.power??"—")+" dBm"));
+   if(!ok){
+    const button=text("button","Edit this profile / Edytuj ten profil");button.type="button";
+    button.onclick=()=>{const field=el("trackerFields").querySelector('[data-tracker-path="lora.'+i+'.frequency"]');if(field){field.closest("details").open=true;field.scrollIntoView({block:"center"});field.focus()}};
+    row.append(button);
+    const sources=working.lora.map((v,j)=>({v,j})).filter(x=>x.j!==i&&trackerRfValid(x.v,board));
+    if(sources.length){
+     const select=document.createElement("select");select.setAttribute("aria-label","Copy RF from / Kopiuj RF z");
+     sources.forEach(x=>select.add(option(x.j,"LoRa "+(x.j+1)+" — "+x.v.frequency+" Hz")));
+     const copyButton=text("button","Copy selected RF parameters / Skopiuj wybrane parametry RF");copyButton.type="button";
+     copyButton.onclick=()=>{if(el("trackerFields").querySelector("[data-invalid]")){el("trackerResult").textContent="Correct invalid fields first / Popraw błędne pola";return}
+      const from=Number(select.value),src=working.lora[from];
+      if(!trackerRfValid(src,board)||from===i)return;
+      if(!confirm("Replace five RF parameters in LoRa "+(i+1)+" with LoRa "+(from+1)+"? / Zastąpić pięć parametrów RF profilu "+(i+1)+" wartościami z "+(from+1)+"?"))return;
+      for(const k of ["frequency","spreadingFactor","signalBandwidth","codingRate4","power"])r[k]=src[k];
+      render();dirty();
+     };
+     row.append(select,copyButton);
+    }
+   }
+   root.append(row);
+  });
+ }
  function render(){
   const root=el("trackerFields");root.replaceChildren();
   function group(title,obj,sample,base,opened){
@@ -516,7 +550,7 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
  el("trackerUpgrade").onclick=()=>{trackerFill(working);render();dirty()};
  el("trackerReset").onclick=()=>{working=trackerCopy(baseline);render();dirty()};
  el("trackerKiss").onclick=()=>{try{trackerKiss(working);render();dirty()}catch(e){el("trackerResult").textContent=e.message}};
- el("trackerBoard").onchange=invalidate;
+ el("trackerBoard").onchange=()=>{invalidate();rfOverview()};
  el("trackerFirmware").onchange=()=>{updateRoles();invalidate()};
  el("trackerAppend").onclick=()=>{try{trackerRequire(Number(el("trackerFirmware").value)===4&&working,"Select SP7UTO");trackerRequire(!el("trackerFields").querySelector("[data-invalid]"),"Correct invalid fields first");trackerAppendProfile(working,el("trackerAppendRole").value);render();dirty()}catch(e){el("trackerResult").textContent=e.message}};
  el("trackerConfirm").onchange=()=>{ready=false;el("trackerDownload").disabled=true};

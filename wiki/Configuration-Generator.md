@@ -212,3 +212,9 @@ PL: Odnośniki prowadzą do niezależnego projektu aplikacji, nie do jej kodu ź
 
 - [Oryginalny iGate / Original iGate – CA2RXU](https://github.com/richonguzman/LoRa_APRS_iGate)
 - [Oryginalny Tracker / Original Tracker – CA2RXU](https://github.com/richonguzman/LoRa_APRS_Tracker)
+
+### Kontrola RF przy imporcie / RF import checks
+
+PL: Wszystkie cztery profile radiowe są sprawdzane bezpośrednio z danych JSON. Poprawnych nie trzeba otwierać ani ponownie deklarować. Niezgodny profil (np. US 915 MHz na Heltec 430–440 MHz) jest wyróżniony. Użytkownik może go edytować lub świadomie skopiować pięć parametrów z innego zgodnego profilu, potwierdzając operację. Pozostałe pola i profile nie są zmieniane. Zgodność pasma nie oznacza automatycznej legalności transmisji.
+
+EN: All four RF slots are checked directly from imported JSON. Valid slots need no opening or re-entry. An incompatible slot (e.g. US 915 MHz on a 430–440 MHz Heltec) is marked. Edit it or explicitly confirm copying five RF parameters from another compatible slot. Other fields and profiles are unchanged. Band compatibility is not authorization to transmit.

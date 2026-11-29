@@ -214,6 +214,8 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     route_page.wait_for_function("document.getElementById('trackerSource').textContent === 'tracker.json'")
     assert route_page.locator("#trackerFirmware").input_value() == "4"
     assert route_page.locator("#trackerMigration").is_visible()
+    assert route_page.locator("#trackerRfRows > div").count() == 4
+    assert all("OK" in row.inner_text() for row in route_page.locator("#trackerRfRows > div").all())
     assert route_page.locator("#igateWorkspace").is_hidden()
     # Even if an old/wrong input triggers, the active device selects the parser.
     route_page.locator("#importFile").set_input_files(str(tracker_path))

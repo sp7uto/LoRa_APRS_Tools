@@ -119,3 +119,11 @@ console.log("iGate firmware variant schema and migration tests passed");
  assert(igateForkFields(next).length>0);
  console.log("Full iGate migration tests passed");
 }
+
+{
+ const {trackerRfValid,TRACKER_DEFAULTS}=tc.module.exports;
+ assert.equal(trackerRfValid(TRACKER_DEFAULTS.lora[0],"v3gps"),true);
+ assert.equal(trackerRfValid(TRACKER_DEFAULTS.lora[1],"v3gps"),true);
+ assert.equal(trackerRfValid(TRACKER_DEFAULTS.lora[2],"v3gps"),true);
+ assert.equal(trackerRfValid(TRACKER_DEFAULTS.lora[3],"v3gps"),false);
+}
