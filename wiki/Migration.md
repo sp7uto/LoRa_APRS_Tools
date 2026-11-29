@@ -17,3 +17,9 @@ EN: Choose the device and target firmware first, then import existing JSON. Impo
 PL: Podczas dodawania czwartego profilu generator kopiuje pierwszy niepusty komentarz APRS z istniejących profili, bez modyfikowania jego treści. Jeśli wszystkie komentarze są puste, nowy pozostaje pusty. Etykieta profilu kolejowego to `POCIAG` (ASCII); dotyczy także nowych konfiguracji. Pozostałe trzy profile nie są zmieniane. Komentarz i etykietę można następnie edytować.
 
 EN: When appending the fourth profile, the generator copies the first non-empty APRS comment from the existing profiles verbatim. If all comments are empty, the new comment remains empty. The train profile label is `POCIAG` (ASCII), including new configurations. The three existing profiles remain unchanged. The comment and label can then be edited.
+
+### Domyślny profil radiowy / Startup LoRa profile
+
+PL: W sekcji kontroli RF dla SP7UTO wybierz Ostatnio używany (0), EU (1), PL (2), UK (3) lub US (4). Lista wyświetla rzeczywiste częstotliwości slotów z konfiguracji. `other.startupLoRaProfile` nie zmienia parametrów RF ani profili APRS. Stały wybór jest stosowany przy każdym restarcie; ręczna zmiana PRG działa do restartu. Brak pola w starszym JSON oznacza 0. Oryginalne CA2RXU nie obsługuje tego pola.
+
+EN: SP7UTO RF overview offers Last used (0), EU (1), PL (2), UK (3), US (4), showing actual configured slot frequencies. `other.startupLoRaProfile` changes neither RF parameters nor APRS profiles. Fixed choice applies at every boot; manual PRG switching remains available until reboot. Missing legacy field means 0. Original CA2RXU does not support this field.

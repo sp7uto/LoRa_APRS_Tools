@@ -364,6 +364,7 @@ function trackerFill(c,count=c?.beacons?.length){
   else{if(!trackerOwn(c,k))c[k]={};for(const [key,val] of Object.entries(TRACKER_DEFAULTS[k]))if(!trackerOwn(c[k],key))c[k][key]=trackerCopy(val)}
  }
  if(trackerFirmware(count).id==="sp7uto"&&!trackerOwn(c.bluetooth,"acceptOwnFrames"))c.bluetooth.acceptOwnFrames=true;
+ if(trackerFirmware(count).id==="sp7uto"&&!trackerOwn(c.other,"startupLoRaProfile"))c.other.startupLoRaProfile=0;
  return c;
 }
 function trackerKiss(c){if(!trackerOwn(c,"bluetooth"))c.bluetooth={};trackerRequire(trackerRecord(c.bluetooth),"Invalid Bluetooth section");Object.assign(c.bluetooth,{active:true,useBLE:true,useKISS:true,sendNMEA:false});if(!c.bluetooth.deviceName)c.bluetooth.deviceName=c.beacons[0].callsign;return c}
@@ -378,7 +379,7 @@ function trackerBuild(base,role,radio,board,mobile,password,extras,count=3){
  c.beacons=order.map(k=>{const p=trackerRoles[k];return {...TRACKER_DEFAULTS.beacons[0],callsign:base.toUpperCase()+"-"+p.ssid,symbol:p.symbol,overlay:"/",smartBeaconSetting:p.setting,profileLabel:p.label}});
  const rf=radio==="local"?{frequency:434855000,spreadingFactor:9,codingRate4:7,signalBandwidth:125000,power:10}:{frequency:433775000,spreadingFactor:12,codingRate4:5,signalBandwidth:125000,power:10};
  c.lora=Array.from({length:4},()=>trackerCopy(rf));c.wifiAP.password=password;c.bluetooth.deviceName=c.beacons[0].callsign;c.bluetooth.useBLE=true;c.bluetooth.useKISS=true;
- if(count===4)c.bluetooth.acceptOwnFrames=true;
+ if(count===4){c.bluetooth.acceptOwnFrames=true;c.other.startupLoRaProfile=0;}
  if(board==="v3tnc")c.other.disableGPS=true;
  if(mobile)trackerKiss(c);return c;
 }
@@ -399,6 +400,10 @@ function trackerRfValid(r,board){
 function trackerValidate(c,board,confirmed,count=c?.beacons?.length){
  trackerShape(c);trackerRequire(c.beacons.length===trackerFirmware(count).beaconCount,"Profile count does not match target firmware / Liczba profili niezgodna z firmware");trackerRequire(confirmed===true,"Confirm RF/hardware settings / Potwierdź ustawienia RF i sprzętu");
  trackerRequire(["v3gps","v3tnc","other"].includes(board),"Select board");
+ if(trackerOwn(c.other??{},"startupLoRaProfile")){
+  trackerRequire(trackerFirmware(count).id==="sp7uto","Startup LoRa profile is SP7UTO-only / pole dostępne tylko w forku SP7UTO");
+  trackerRequire(Number.isInteger(c.other.startupLoRaProfile)&&c.other.startupLoRaProfile>=0&&c.other.startupLoRaProfile<=4,"Invalid startup LoRa profile / Błędny profil startowy LoRa");
+ }
  if(trackerOwn(c.bluetooth??{},"acceptOwnFrames")){
   trackerRequire(trackerFirmware(count).id==="sp7uto","Accept own frames is SP7UTO-only / pole dostępne tylko w forku SP7UTO");
   trackerRequire(typeof c.bluetooth.acceptOwnFrames==="boolean","Invalid acceptOwnFrames / Nieprawidłowe acceptOwnFrames");
@@ -439,6 +444,17 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
  function rfOverview(){
   const root=el("trackerRfRows");root.replaceChildren();if(!working)return;
   const board=el("trackerBoard").value;
+  if(Number(el("trackerFirmware").value)===4){
+   const label=text("label","Startup LoRa profile / Domyślny profil radiowy");
+   const select=document.createElement("select");select.id="trackerStartupLoRa";
+   select.add(option(0,"Last used / Ostatnio używany"));
+   working.lora.forEach((r,i)=>select.add(option(i+1,(i+1)+" — "+["EU","PL","UK","US"][i]+" · "+String(r.frequency??"—")+" Hz")));
+   const value=working.other?.startupLoRaProfile??0;
+   if(Number.isInteger(value)&&value>=0&&value<=4)select.value=String(value);
+   else {select.add(option("","Invalid / Nieprawidłowy — wybierz"));select.value="";}
+   select.onchange=()=>{if(select.value==="")return;if(!trackerOwn(working,"other"))working.other={};working.other.startupLoRaProfile=Number(select.value);dirty()};
+   label.append(select);root.append(label,text("p","Fixed selection applies at each reboot. PRG still changes the active slot. / Stały wybór obowiązuje po każdym restarcie; PRG nadal zmienia aktywny profil."));
+  }
   working.lora.forEach((r,i)=>{
    const row=text("div","");row.className="network";
    const ok=trackerRfValid(r,board);
@@ -560,7 +576,7 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
  el("trackerReset").onclick=()=>{working=trackerCopy(baseline);render();dirty()};
  el("trackerKiss").onclick=()=>{try{trackerKiss(working);if(Number(el("trackerFirmware").value)===4&&!trackerOwn(working.bluetooth,"acceptOwnFrames"))working.bluetooth.acceptOwnFrames=true;render();dirty()}catch(e){el("trackerResult").textContent=e.message}};
  el("trackerBoard").onchange=()=>{invalidate();rfOverview()};
- el("trackerFirmware").onchange=()=>{updateRoles();if(working)render();invalidate()};
+ el("trackerFirmware").onchange=()=>{updateRoles();if(working){render();rfOverview()}invalidate()};
  el("trackerAppend").onclick=()=>{try{trackerRequire(Number(el("trackerFirmware").value)===4&&working,"Select SP7UTO");trackerRequire(!el("trackerFields").querySelector("[data-invalid]"),"Correct invalid fields first");trackerAppendProfile(working,el("trackerAppendRole").value);render();dirty()}catch(e){el("trackerResult").textContent=e.message}};
  el("trackerConfirm").onchange=()=>{ready=false;el("trackerDownload").disabled=true};
  el("trackerReview").onclick=()=>{try{trackerRequire(!el("trackerFields").querySelector("[data-invalid]"),"Correct invalid fields / Popraw błędne pola");trackerValidate(working,el("trackerBoard").value,el("trackerConfirm").checked,Number(el("trackerFirmware").value));ready=true;el("trackerDownload").disabled=false;el("trackerResult").textContent="Validated / Sprawdzono. Restore and Save on matching tracker only."}catch(e){ready=false;el("trackerDownload").disabled=true;el("trackerResult").textContent=e.message}};

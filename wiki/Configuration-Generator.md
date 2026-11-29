@@ -228,3 +228,9 @@ EN: All four RF slots are checked directly from imported JSON. Valid slots need 
 PL: W sekcji Bluetooth forka dostępne jest `acceptOwnFrames` (domyślnie ON, także gdy pole nie istnieje w starszej kopii). Uzupełnij brakujące pola lub wybierz ON/OFF. Preset BLE/KISS zachowuje istniejący wybór. OFF wyłącza przekazywanie do aplikacji własnego beaconu BLE i odebranych ramek z własnymi skonfigurowanymi znakami wraz z SSID; nie blokuje transmisji RF. Oryginalny CA2RXU nie ma tego pola; eksport do niego z polem forka jest blokowany.
 
 EN: Tracker SP7UTO Bluetooth exposes `acceptOwnFrames`, default ON even if absent in a legacy backup. Fill missing fields or choose ON/OFF. BLE/KISS preset preserves existing choice. OFF suppresses local BLE beacon echo and received frames matching configured source callsigns including SSID to the app only; does not inhibit RF TX. Original CA2RXU has no such field; export with this fork-only field to original is blocked.
+
+### Domyślny profil radiowy / Startup LoRa profile
+
+PL: W sekcji kontroli RF dla SP7UTO wybierz Ostatnio używany (0), EU (1), PL (2), UK (3) lub US (4). Lista wyświetla rzeczywiste częstotliwości slotów z konfiguracji. `other.startupLoRaProfile` nie zmienia parametrów RF ani profili APRS. Stały wybór jest stosowany przy każdym restarcie; ręczna zmiana PRG działa do restartu. Brak pola w starszym JSON oznacza 0. Oryginalne CA2RXU nie obsługuje tego pola.
+
+EN: SP7UTO RF overview offers Last used (0), EU (1), PL (2), UK (3), US (4), showing actual configured slot frequencies. `other.startupLoRaProfile` changes neither RF parameters nor APRS profiles. Fixed choice applies at every boot; manual PRG switching remains available until reboot. Missing legacy field means 0. Original CA2RXU does not support this field.

@@ -231,6 +231,8 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     route_page.locator("#trackerAppendRole").select_option("train")
     source_comment = route_page.locator('[data-tracker-path="beacons.0.comment"]').input_value()
     route_page.locator("#trackerAppend").click()
+    route_page.locator("#trackerStartupLoRa").select_option("2")
+    assert route_page.locator("#trackerStartupLoRa").input_value() == "2"
     assert route_page.locator('[data-tracker-path="beacons.3.profileLabel"]').input_value() == "POCIAG"
     assert route_page.locator('[data-tracker-path="beacons.3.comment"]').input_value() == source_comment
     route_page.locator('[data-tracker-path="bluetooth.acceptOwnFrames"]').select_option("false")

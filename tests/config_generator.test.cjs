@@ -155,3 +155,12 @@ console.log("iGate firmware variant schema and migration tests passed");
  trackerFill(original,3);assert.equal(Object.hasOwn(original.bluetooth,"acceptOwnFrames"),false);
  original.bluetooth.acceptOwnFrames=true;assert.throws(()=>trackerValidate(original,"v3gps",true,3));
 }
+
+{
+ const c=trackerBuild("SP7UTO","bike","local","v3gps",false,"example-password",undefined,4);
+ assert.equal(c.other.startupLoRaProfile,0);
+ for(const i of [0,1,2,3,4]){c.other.startupLoRaProfile=i;trackerFill(c,4);assert.equal(c.other.startupLoRaProfile,i);assert.doesNotThrow(()=>trackerValidate(c,"v3gps",true,4));}
+ for(const i of [-1,5,1.5,"2"]){c.other.startupLoRaProfile=i;assert.throws(()=>trackerValidate(c,"v3gps",true,4));}
+ const original=trackerBuild("SP7UTO","bike","local","v3gps",false,"example-password");trackerFill(original,3);assert.equal(Object.hasOwn(original.other,"startupLoRaProfile"),false);
+ original.other.startupLoRaProfile=2;assert.throws(()=>trackerValidate(original,"v3gps",true,3));
+}
