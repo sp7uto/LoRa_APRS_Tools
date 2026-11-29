@@ -7,3 +7,9 @@ EN: Phase 1 copy tools/tests. Phase 2 activate Pages/Wiki, publish and verify ca
 ## Potwierdzenie / Verification
 
 Tools CI [46215129166](https://github.com/sp7uto/LoRa_APRS_Tools/actions/runs/46215129166): 16/16 packages and atomic catalog publication, generator and installer tests passed. Pages and Wiki deployment succeeded. Physical flash testing pending. Legacy Pages redirects depend on each project's Pages deployment; legacy asset history is retained for rollback.
+
+### Import według wybranego urządzenia / Import routing
+
+PL: Najpierw wybierz Tracker / TNC albo iGate / Digipeater, następnie docelowy firmware. Wczytaj istniejący JSON. Import korzysta z walidatora wybranego urządzenia, nie z nazwy pliku ani przycisku; błędny typ jest odrzucany w aktywnym panelu. Wybrany SP7UTO pozostaje aktywny po wczytaniu trzech profili CA2RXU; wybierz brakujący profil, kliknij Dodaj profil, sprawdź i eksportuj. Oryginał pozostaje bez zmian.
+
+EN: Choose the device and target firmware first, then import existing JSON. Import uses the selected device's validator, not filename or button; mismatched type is rejected in the active panel. SP7UTO remains selected when importing a three-slot CA2RXU backup; append a profile, validate and export. Original remains unchanged.

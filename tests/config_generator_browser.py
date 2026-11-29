@@ -201,6 +201,44 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     assert page.locator('[data-tracker-path="beacons.3.callsign"]').input_value() == "SP7UTO-6"
     page.locator("#deviceType").select_option("igate")
     assert page.locator("#editPanel").is_visible()
+    # Regression: choose Tracker + fork BEFORE opening actual file chooser.
+    route_page = browser.new_page(accept_downloads=True)
+    route_page.on("pageerror", lambda err: errors.append(str(err)))
+    route_page.route("http**/*", block)
+    route_page.goto((root / "docs/config-generator/index.html").as_uri())
+    route_page.locator("#deviceType").select_option("tracker")
+    route_page.locator("#trackerFirmware").select_option("4")
+    with route_page.expect_file_chooser() as chooser:
+        route_page.locator("#trackerImport").click()
+    chooser.value.set_files(str(tracker_path))
+    route_page.wait_for_function("document.getElementById('trackerSource').textContent === 'tracker.json'")
+    assert route_page.locator("#trackerFirmware").input_value() == "4"
+    assert route_page.locator("#trackerMigration").is_visible()
+    assert route_page.locator("#igateWorkspace").is_hidden()
+    # Even if an old/wrong input triggers, the active device selects the parser.
+    route_page.locator("#importFile").set_input_files(str(tracker_path))
+    route_page.wait_for_function("document.getElementById('trackerStatus').textContent.includes('Imported tracker')")
+    assert route_page.locator("#trackerFirmware").input_value() == "4"
+    # A wrong-device file is rejected in the visible status without replacing the backup.
+    route_page.locator("#trackerFile").set_input_files(str(target))
+    route_page.wait_for_function("document.getElementById('trackerStatus').textContent.includes('iGate backup')")
+    assert route_page.locator("#trackerSource").inner_text() == "tracker.json"
+    route_page.locator("#trackerAppendRole").select_option("train")
+    route_page.locator("#trackerAppend").click()
+    route_page.locator("#trackerConfirm").check()
+    route_page.locator("#trackerReview").click()
+    assert route_page.locator("#trackerDownload").is_enabled(), route_page.locator("#trackerResult").inner_text()
+    with route_page.expect_download() as migrated_download:
+        route_page.locator("#trackerDownload").click()
+    assert "SP7UTO" in migrated_download.value.suggested_filename
+    migrated_path = Path(tmp) / "route-migrated.json"
+    migrated_download.value.save_as(migrated_path)
+    migrated_json = json.loads(migrated_path.read_text())
+    assert migrated_json["beacons"][:3] == tracker["beacons"]
+    assert migrated_json["beacons"][3]["callsign"] == "SP7UTO-6"
+    assert migrated_json["lora"] == tracker["lora"]
+    assert migrated_json["winlink"] == tracker["winlink"]
+    route_page.close()
     # Existing fork config must never be exported to upstream.
     page.locator("#igateFirmware").select_option("ca2rxu")
     assert page.locator("#upgradeWifi").is_hidden()

@@ -3,7 +3,7 @@
 :root{color-scheme:dark;--bg:#121417;--panel:#1c2025;--border:#39414b;--accent:#e23b3b;--text:#e6edf3;--muted:#aab4c0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}header{background:#b21d1d;padding:16px 24px;font-weight:650}main{max-width:920px;margin:auto;padding:24px 16px 60px}h1{font-size:clamp(26px,4vw,38px);line-height:1.2}h2{font-size:20px;margin:0 0 14px}p{margin:8px 0 16px}section,details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{display:block;font-size:14px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{display:block;width:100%;background:#121417;border:1px solid #59636e;border-radius:7px;padding:9px;margin-top:4px}button{background:#27313b;border:1px solid #59636e;border-radius:7px;padding:9px 14px;cursor:pointer}button.primary{background:#b21d1d;border-color:#e23b3b;font-weight:650}button:disabled{opacity:.4;cursor:not-allowed}small,.muted{color:var(--muted)}.network{border-bottom:1px solid var(--border);padding:14px 0}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}summary{cursor:pointer;font-weight:650}output{white-space:pre-wrap;display:block;margin:12px 0;color:#ffd6c7}a{color:#9fc7ff}pre{white-space:pre-wrap;word-break:break-word;font-size:13px}[hidden]{display:none!important}.notice{border-left:3px solid #e23b3b;padding-left:12px}.check{margin:12px 0}.check input{margin-right:6px}@media(max-width:600px){.grid{grid-template-columns:1fr}section,details{padding:14px}}
 </style></head><body><header>SP7UTO · LoRa APRS iGate / Tracker · CA2RXU upstream</header><main>
 <h1 data-pl="Generator konfiguracji LoRa APRS" data-en="LoRa APRS Configuration Generator">Generator konfiguracji LoRa APRS</h1>
-<button type="button" id="language">English</button><section><label><span data-pl="Typ urządzenia" data-en="Device type">Typ urządzenia</span><select id="deviceType"><option value="igate">iGate / Digipeater (CA2RXU)</option><option value="tracker">Tracker / TNC (CA2RXU)</option></select></label></section><div id="igateWorkspace"><section><label><span data-pl="Docelowy firmware iGate" data-en="Target iGate firmware">Docelowy firmware iGate</span><select id="igateFirmware"><option value="ca2rxu">CA2RXU — Original (ESP32)</option><option value="sp7uto" selected>SP7UTO — Enhanced Fork (ESP32, experimental)</option></select></label><p id="igateFirmwareInfo" class="notice" role="status"></p></section>
+<button type="button" id="language">English</button><section><label><span data-pl="Typ urządzenia" data-en="Device type">Typ urządzenia</span><select id="deviceType"><option value="igate">iGate / Digipeater</option><option value="tracker">Tracker / TNC</option></select></label></section><div id="igateWorkspace"><section><label><span data-pl="Docelowy firmware iGate" data-en="Target iGate firmware">Docelowy firmware iGate</span><select id="igateFirmware"><option value="ca2rxu">CA2RXU — Original (ESP32)</option><option value="sp7uto" selected>SP7UTO — Enhanced Fork (ESP32, experimental)</option></select></label><p id="igateFirmwareInfo" class="notice" role="status"></p></section>
 <p data-pl="Heltec V3/V3.1 · JSON offline" data-en="Heltec V3/V3.1 · Offline JSON">Tryb RX-only · Heltec V3/V3.1 · JSON offline</p>
 <p id="newNotice" class="notice" data-pl="W trybie nowej konfiguracji TX i digipeater są wyłączone. Nic nie jest wysyłane do serwera ani zapisywane w przeglądarce." data-en="In new configuration mode TX and digipeater are disabled. Nothing is sent to a server or saved in the browser.">Nowa konfiguracja, nie edycja istniejącej kopii. TX i digipeater są zawsze wyłączone. Nic nie jest wysyłane do serwera ani zapisywane w przeglądarce.</p>
 <section><h2 data-pl="Wybierz sposób pracy" data-en="Choose workflow">Wybierz sposób pracy</h2><div class="buttons"><button type="button" id="newMode" data-pl="Nowa konfiguracja" data-en="New configuration">Nowa konfiguracja</button><button type="button" id="importMode" class="primary" data-pl="Wczytaj istniejący JSON" data-en="Import existing JSON">Wczytaj istniejący JSON</button></div><input id="importFile" type="file" accept=".json,application/json" hidden><output id="importStatus" role="status"></output></section>
@@ -28,7 +28,7 @@
 <section><h2 data-pl="Tracker CA2RXU — konfiguracja offline" data-en="CA2RXU tracker — offline configuration">Tracker CA2RXU — konfiguracja offline</h2>
 <p class="notice" data-pl="Inny format JSON niż iGate. Tracker może nadawać po uruchomieniu. Nie wgrywaj pliku do iGate. Dane pozostają w przeglądarce; generator nie łączy się z radiem." data-en="Different JSON schema from iGate. Tracker may transmit at boot. Never restore this file to an iGate. Data stays in the browser; no connection to the radio.">Inny format JSON niż iGate. Tracker może nadawać po uruchomieniu. Nie wgrywaj pliku do iGate. Dane pozostają w przeglądarce; generator nie łączy się z radiem.</p>
 <label><span data-pl="Platforma (do walidacji, nie zapisywana w JSON)" data-en="Board (validation only, not saved to JSON)">Platforma (do walidacji, nie zapisywana w JSON)</span><select id="trackerBoard"><option value="v3gps">Heltec V3/V3.1 GPS — 430–440 MHz</option><option value="v3tnc">Heltec V3/V3.1 TNC (no GPS) — 430–440 MHz</option><option value="other">Other CA2RXU board / Inna płytka (verify hardware)</option></select></label>
-<div class="buttons"><button type="button" id="trackerNew" data-pl="Nowa konfiguracja" data-en="New configuration">Nowa konfiguracja</button><button type="button" id="trackerImport" data-pl="Wczytaj kopię Trackera" data-en="Import tracker backup">Wczytaj kopię Trackera</button><input hidden type="file" id="trackerFile" accept=".json,application/json"></div>
+<div class="buttons"><button type="button" id="trackerNew" data-pl="Nowa konfiguracja" data-en="New configuration">Nowa konfiguracja</button><button type="button" id="trackerImport" class="primary" data-pl="Wczytaj istniejący JSON Trackera" data-en="Import existing tracker JSON">Wczytaj istniejący JSON Trackera</button><input hidden type="file" id="trackerFile" accept=".json,application/json"></div>
 <label><span data-pl="Znak bazowy (bez SSID)" data-en="Base callsign (no SSID)">Znak bazowy (bez SSID)</span><input id="trackerBase" placeholder="SP0ABC" spellcheck="false"></label>
 <label><span data-pl="Docelowy firmware Trackera" data-en="Target tracker firmware">Docelowy firmware Trackera</span><select id="trackerFirmware"><option value="3">CA2RXU — Original (3 profiles)</option><option value="4">SP7UTO — Enhanced Fork (4 profiles, experimental)</option></select></label><p id="trackerFirmwareInfo" class="notice" role="status"></p><label><span data-pl="Profil startowy" data-en="Startup profile">Profil startowy</span><select id="trackerRole"><option value="bike">Rower / Bicycle (-4)</option><option value="runner">Biegacz / Runner (-7)</option><option value="car">Samochód / Car (-9)</option><option value="train">🚆 Pociąg / Train (-6)</option></select></label><label><span data-pl="Drugi profil beacon" data-en="Second beacon profile">Drugi profil beacon</span><select id="trackerRole2"></select></label><label><span data-pl="Trzeci profil beacon" data-en="Third beacon profile">Trzeci profil beacon</span><select id="trackerRole3"></select></label><label id="trackerRole4Label" hidden><span data-pl="Czwarty profil beacon (SP7UTO)" data-en="Fourth beacon profile (SP7UTO)">Czwarty profil beacon (SP7UTO)</span><select id="trackerRole4"></select></label><small data-pl="Cztery gotowe typy. CA2RXU: trzy miejsca; SP7UTO: cztery miejsca. Pociąg: symbol /=, SSID -6 (propozycja, nie obowiązkowy standard), SmartBeacon Car/Fast." data-en="Four presets. CA2RXU: three slots; SP7UTO: four slots. Train: /= symbol, suggested SSID -6 (not a mandatory standard), Car/Fast SmartBeacon.">Cztery gotowe typy. CA2RXU: trzy miejsca; SP7UTO: cztery miejsca. Pociąg: symbol /=, SSID -6 (propozycja), SmartBeacon Car/Fast.</small>
 <label><span data-pl="Profil radiowy dla nowej konfiguracji" data-en="Radio preset for new configuration">Profil radiowy dla nowej konfiguracji</span><select id="trackerRadio"><option value="local">434.855 MHz · SF9 · CR4/7 · BW125 (SP7UTO example)</option><option value="standard">433.775 MHz · SF12 · CR4/5 · BW125 (CA2RXU)</option></select></label>
@@ -323,9 +323,9 @@ function renderEditor(){
 function updateIgateFirmware(){const fw=currentIgate();$("igateFirmwareInfo").textContent=fw.label+" · "+(fw.staticWiFi?"DHCP/static IPv4 · APRS-IS failover · TCP allowlist/TX policy · MQTT TNC stats":"Wi-Fi DHCP only · standard KISS TCP (no separate TX policy) · no fork-only fields");const a=create("a","Source / Źródło");a.href=fw.source;a.target="_blank";a.rel="noopener noreferrer";$("igateFirmwareInfo").append(" · ",a);$("igateFailoverLabel").hidden=!fw.aprsFailover;$("igateAllowlistLabel").hidden=!fw.tncPolicy;$("upgradeWifi").hidden=!fw.staticWiFi;for(const n of $("networks").children)n.querySelector('[data-field="dhcp"] option[value="0"]').disabled=!fw.staticWiFi;updateRows();if(edited){renderEditor();dirtyEdit();if(!fw.staticWiFi&&igateForkFields(edited).length)$("editResult").textContent="SP7UTO fields detected. Export to CA2RXU blocked; select SP7UTO. / Wykryto pola forka; wybierz SP7UTO."}}
 $("igateFirmware").onchange=()=>{if(edited&&$("editFields").querySelector("[data-invalid]")){$("igateFirmware").value=$("igateFirmware").value==="ca2rxu"?"sp7uto":"ca2rxu";$("editResult").textContent="Correct invalid fields before switching / Popraw błędne pola przed zmianą firmware";return}updateIgateFirmware()};
 updateIgateFirmware();
-$("importMode").onclick=()=>$("importFile").click();
+// Both import buttons and file inputs are bound to the shared router below.
 $("newMode").onclick=()=>{if(original&&diffConfig(original,edited).length&&!confirm("Discard imported edits? / Porzucić zmiany?"))return;original=edited=null;$("editPanel").hidden=true;$("form").hidden=false;$("newNotice").hidden=false;$("importStatus").textContent="";$("importFile").value=""};
-$("importFile").onchange=async()=>{const file=$("importFile").files[0];if(!file)return;try{if(original&&diffConfig(original,edited).length&&!confirm("Replace edited configuration? / Zastąpić edytowaną konfigurację?"))return;requireValue(file.size<=1048576,"Maximum JSON size: 1 MiB");const c=parseBackup(await file.text());original=c;edited=copy(c);$("editPanel").hidden=false;$("form").hidden=true;$("newNotice").hidden=true;$("editName").textContent=file.name+" · "+c.callsign;$("editProfile").value="";renderEditor();dirtyEdit();$("importStatus").textContent="Imported locally / Wczytano lokalnie"+(igateForkFields(c).length?" · SP7UTO fields detected / wykryto pola SP7UTO":" · No known fork fields; verify installed firmware / brak znanych pól forka; sprawdź firmware");if(currentIgate().id==="ca2rxu"&&igateForkFields(c).length)$("editResult").textContent="SP7UTO fields detected. Export to CA2RXU blocked."}catch(e){$("importStatus").textContent=e.message}finally{$("importFile").value=""}};
+function importIgateBackup(raw,name){if(original&&diffConfig(original,edited).length&&!confirm("Replace edited configuration? / Zastąpić edytowaną konfigurację?"))return;const c=parseBackup(raw);original=c;edited=copy(c);$("editPanel").hidden=false;$("form").hidden=true;$("newNotice").hidden=true;$("editName").textContent=name+" · "+c.callsign;$("editProfile").value="";renderEditor();dirtyEdit();$("importStatus").textContent="Imported locally / Wczytano lokalnie"+(igateForkFields(c).length?" · SP7UTO fields detected / wykryto pola SP7UTO":" · No known fork fields; verify installed firmware / brak znanych pól forka; sprawdź firmware");if(currentIgate().id==="ca2rxu"&&igateForkFields(c).length)$("editResult").textContent="SP7UTO fields detected. Export to CA2RXU blocked."}
 $("upgradeWifi").onclick=()=>{try{requireValue(!$("editFields").querySelector("[data-invalid]"),"Correct invalid fields first / Popraw błędne pola");edited=migrateIgate(edited,currentIgate().id);renderEditor();dirtyEdit();$("editResult").textContent="SP7UTO fields added with safe defaults; review differences / Dodano brakujące pola forka z bezpiecznymi wartościami; sprawdź różnice."}catch(e){$("editResult").textContent=e.message}};
 $("resetEdit").onclick=()=>{edited=copy(original);$("editProfile").value="";renderEditor();dirtyEdit()};
 $("applyProfile").onclick=()=>{if(!$("editProfile").value)return;applyProfile(edited,$("editProfile").value,currentIgate().id);renderEditor();dirtyEdit()};
@@ -352,7 +352,7 @@ function trackerShape(c){
 }
 function trackerParse(raw){
  trackerRequire(typeof raw==="string"&&raw.length<=1048576,"Maximum JSON: 1 MiB");
- const c=JSON.parse(raw);
+ const c=JSON.parse(raw.replace(/^\uFEFF/,""));
  function check(v,depth=0){trackerRequire(depth<=25,"JSON nesting too deep");if(v&&typeof v==="object")for(const k of Object.keys(v)){trackerRequire(!["__proto__","constructor","prototype"].includes(k),"Unsafe JSON key");check(v[k],depth+1)}}
  check(c);return trackerShape(c);
 }
@@ -452,7 +452,7 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
  }
  function open(c,kind,name){baseline=trackerCopy(c);working=trackerCopy(c);mode=kind;el("trackerEdit").hidden=false;el("trackerSource").textContent=name;render();dirty();}
  const canReplace=()=>!working||diffConfig(baseline,working).length===0||confirm("Replace edited tracker configuration? / Zastąpić edytowany plik?");
- el("deviceType").onchange=()=>{const tracker=el("deviceType").value==="tracker";el("igateWorkspace").hidden=tracker;el("trackerWorkspace").hidden=!tracker};
+
  el("trackerNew").onclick=()=>{if(!canReplace())return;baseline=working=null;el("trackerEdit").hidden=true;el("trackerStatus").textContent="Enter base callsign and create profile / Podaj znak bazowy i utwórz profil";invalidate()};
  const roleLabels={bike:"Rower / Bicycle (-4)",runner:"Biegacz / Runner (-7)",car:"Samochód / Car (-9)",train:"🚆 Pociąg / Train (-6)"};
  function targetInfo(){
@@ -467,8 +467,52 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
  function updateRoles(){const first=el("trackerRole").value;const second=el("trackerRole2"),third=el("trackerRole3");const prev2=second.value,prev3=third.value;const available=Object.keys(trackerRoles).filter(k=>k!==first);second.replaceChildren(...available.map(k=>option(k,roleLabels[k])));second.value=available.includes(prev2)?prev2:available[0];const rest=available.filter(k=>k!==second.value);third.replaceChildren(...rest.map(k=>option(k,roleLabels[k])));third.value=rest.includes(prev3)?prev3:rest[0];const fourth=el("trackerRole4");const last=rest.filter(k=>k!==third.value);fourth.replaceChildren(...last.map(k=>option(k,roleLabels[k])));targetInfo();}
  el("trackerRole").onchange=updateRoles;el("trackerRole2").onchange=updateRoles;el("trackerRole3").onchange=updateRoles;updateRoles();
  el("trackerBuild").onclick=()=>{try{if(!canReplace())return;const c=trackerBuild(el("trackerBase").value,el("trackerRole").value,el("trackerRadio").value,el("trackerBoard").value,el("trackerMobile").checked,randomPassword(),[el("trackerRole2").value,el("trackerRole3").value,...(Number(el("trackerFirmware").value)===4?[el("trackerRole4").value]:[])],Number(el("trackerFirmware").value));open(c,"new","New tracker configuration / Nowa konfiguracja");el("trackerStatus").textContent="Created locally / Utworzono lokalnie"}catch(e){el("trackerStatus").textContent=e.message}};
- el("trackerImport").onclick=()=>el("trackerFile").click();
- el("trackerFile").onchange=async()=>{try{const f=el("trackerFile").files[0];if(!f||!canReplace())return;trackerRequire(f.size<=1048576,"Maximum JSON: 1 MiB");const c=trackerParse(await f.text());el("trackerFirmware").value=String(c.beacons.length);open(c,"import",f.name);el("trackerStatus").textContent="Imported locally. Target suggested by profile count; verify installed firmware. / Wczytano lokalnie. Wariant zasugerowany na podstawie liczby profili; sprawdź firmware."}catch(e){el("trackerStatus").textContent=e.message}finally{el("trackerFile").value=""}};
+ function importTrackerBackup(raw,name){
+  const c=trackerParse(raw);
+  if(!canReplace())return;
+  // The chosen firmware is the destination, not the source schema.
+  open(c,"import",name);
+  const source=c.beacons.length===3?"CA2RXU (3)":"SP7UTO (4)";
+  const target=trackerFirmware(Number(el("trackerFirmware").value)).label;
+  el("trackerStatus").textContent="Wczytano Tracker / Imported tracker · Source schema / Format źródłowy: "+source+" · Target / Cel: "+target+" · Verify installed firmware / Sprawdź firmware.";
+ }
+ // One router for both pickers; selected device, not the triggering input, determines the parser.
+ let importSequence=0;
+ function syncDeviceWorkspace(){
+  const tracker=el("deviceType").value==="tracker";
+  el("igateWorkspace").hidden=tracker;
+  el("trackerWorkspace").hidden=!tracker;
+ }
+ function selectedInput(){return el(el("deviceType").value==="tracker"?"trackerFile":"importFile")}
+ function pickBackup(){syncDeviceWorkspace();selectedInput().click()}
+ el("deviceType").onchange=()=>{++importSequence;syncDeviceWorkspace()};
+ window.addEventListener("pageshow",syncDeviceWorkspace);
+ syncDeviceWorkspace();
+ for(const id of ["importMode","trackerImport"])el(id).onclick=pickBackup;
+ for(const id of ["importFile","trackerFile"])el(id).onchange=async()=>{
+  const input=el(id),file=input.files[0];
+  if(!file)return;
+  const seq=++importSequence,device=el("deviceType").value;
+  const status=el(device==="tracker"?"trackerStatus":"importStatus");
+  syncDeviceWorkspace();
+  try{
+   trackerRequire(file.size<=1048576,"Maximum JSON: 1 MiB");
+   const raw=await file.text();
+   if(seq!==importSequence||device!==el("deviceType").value)return;
+   const parsed=JSON.parse(raw.replace(/^\uFEFF/,""));
+   const isTracker=trackerRecord(parsed)&&Array.isArray(parsed.beacons)&&Array.isArray(parsed.lora);
+   const isIgate=trackerRecord(parsed)&&trackerRecord(parsed.beacon)&&trackerRecord(parsed.aprs_is)&&trackerRecord(parsed.lora);
+   trackerRequire(!(isTracker&&isIgate),"Ambiguous backup / Niejednoznaczny typ kopii");
+   if(device==="tracker"){
+    trackerRequire(!isIgate,"Wybrano Tracker, ale plik jest kopią iGate. / Tracker selected, but file is an iGate backup.");
+    importTrackerBackup(raw,file.name);
+   }else{
+    trackerRequire(!isTracker,"Wybrano iGate, ale plik jest kopią Trackera. Wybierz Tracker / TNC. / iGate selected, but file is a tracker backup.");
+    importIgateBackup(raw,file.name);
+   }
+  }catch(err){if(seq===importSequence&&device===el("deviceType").value)status.textContent=err.message}
+  finally{input.value=""}
+ };
  el("trackerUpgrade").onclick=()=>{trackerFill(working);render();dirty()};
  el("trackerReset").onclick=()=>{working=trackerCopy(baseline);render();dirty()};
  el("trackerKiss").onclick=()=>{try{trackerKiss(working);render();dirty()}catch(e){el("trackerResult").textContent=e.message}};
