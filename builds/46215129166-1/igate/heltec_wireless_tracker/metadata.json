@@ -1,0 +1,15 @@
+{
+  "project": "igate",
+  "target": "heltec_wireless_tracker",
+  "label": "Heltec Wireless Tracker",
+  "chip": "esp32s3",
+  "flashMB": 8,
+  "commit": "a5338069851323ab13d32200331b51cab86c318c",
+  "factorySHA256": "64360bc5dc9744a4811d8157bf06b792b340d194cd2516582504e91e2c223664",
+  "otaSHA256": "c53e2f8305cbe1b5db9ca245d96f12f0c48c3aa237926676c6f9772b1706ed92",
+  "bytes": 4128768,
+  "spiffsOffset": 3997696,
+  "otaSlot": true,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32-S3"
+}
