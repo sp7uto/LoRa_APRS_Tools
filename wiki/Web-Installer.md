@@ -16,3 +16,9 @@ EN: One USB installer for both SP7UTO forks, hosted on independent LoRa_APRS_Too
 PL: Aktualny status obrazu i commit źródłowy są wyświetlane w programatorze. Katalog jest publikowany atomowo w repozytorium LoRa_APRS_Tools, w osobnej gałęzi web-installer-assets; jeśli wszystkie nowe kompilacje zawiodą, poprzedni katalog pozostaje dostępny i oznaczony swoim numerem uruchomienia. Zmiany obu firmware są pobierane przy następnym uruchomieniu centralnego workflow w Tools (ręcznie z main, po zmianie narzędzi lub w harmonogramie). Pierwsza publikacja 16/16 zakończyła się powodzeniem; test sprzętowy nadal wymagany.
 
 EN: Check each image status and source commit in the installer. The catalog is published atomically on the Tools repository's dedicated asset branch; if all new builds fail, the previous catalog remains identifiable by its run number. Both firmware projects are included on the next Tools workflow run (manual main dispatch, tooling changes or schedule). First 16/16 publication succeeded; hardware validation remains pending.
+
+## Spójność katalogu i firmware / Catalog and firmware consistency
+
+PL: Instalator odczytuje identyfikator commitu gałęzi web-installer-assets przez publiczne API GitHub, a następnie pobiera katalog i obrazy z tego samego niezmiennego commitu. Zapobiega to 404 spowodowanemu wymianą katalogu między odczytem a pobraniem pliku. Limit API lub błąd HTTP blokuje instalację. Przycisk Programuj przez USB pojawia się wyłącznie po poprawnej kontroli rozmiaru i SHA-256. Odśwież stronę, aby wybrać aktualny snapshot.
+
+EN: The installer resolves the asset branch through the public GitHub API and pins the catalog and files to the same immutable commit, avoiding stale-catalog/branch-rotation 404s. API rate limits or HTTP errors block flashing. The USB flash button appears only after size and SHA-256 validation. Reload for the latest snapshot.

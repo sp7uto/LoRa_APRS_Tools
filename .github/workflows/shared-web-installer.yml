@@ -140,3 +140,25 @@ jobs:
           git add .
           git commit -m "Publish checked experimental firmware $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git push "$url" HEAD:refs/heads/web-installer-assets
+          # Verify public immutable downloads after push, not just local build artifacts.
+          snapshot=$(git rev-parse HEAD)
+          export SNAPSHOT="$snapshot"
+          python3 - <<'PY'
+          import hashlib,json,os,time,urllib.request
+          root="https://raw.githubusercontent.com/"+os.environ["GITHUB_REPOSITORY"]+"/"+os.environ["SNAPSHOT"]+"/"
+          def read(path):
+              for i in range(5):
+                  try:
+                      with urllib.request.urlopen(root+path,timeout=60) as response:
+                          return response.read()
+                  except Exception:
+                      if i==4: raise
+                      time.sleep(3*(i+1))
+          catalog=json.loads(read("index.json"))
+          assert catalog["run"]==os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]
+          for entry in catalog["entries"]:
+              data=read(entry["path"]+"/factory.bin")
+              assert len(data)==entry["bytes"], entry["path"]
+              assert hashlib.sha256(data).hexdigest()==entry["factorySHA256"], entry["path"]
+              print("PUBLIC_DOWNLOAD_OK",entry["path"],flush=True)
+          PY

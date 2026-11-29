@@ -5,7 +5,9 @@ from functools import partial
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]/"docs/web-installer"
-raw="https://raw.githubusercontent.com/sp7uto/LoRa_APRS_Tools/web-installer-assets/"
+snapshot="c"*40
+raw="https://raw.githubusercontent.com/sp7uto/LoRa_APRS_Tools/"+snapshot+"/"
+ref_url="https://api.github.com/repos/sp7uto/LoRa_APRS_Tools/git/ref/heads/web-installer-assets"
 boards=json.loads((root/"boards.json").read_text())
 b=boards[0]
 image=b"\xe9"+b"\xff"*8191
@@ -21,6 +23,8 @@ try:
         errors=[]
         page.on("pageerror",lambda err:errors.append(str(err)))
         page.add_init_script("if (!('serial' in navigator)) Object.defineProperty(navigator,'serial',{value:{}})")
+        page.route(ref_url,lambda r:r.fulfill(json={"ref":"refs/heads/web-installer-assets","object":{"type":"commit","sha":snapshot}},headers={"Access-Control-Allow-Origin":"*"}))
+        page.route("https://raw.githubusercontent.com/sp7uto/LoRa_APRS_Tools/web-installer-assets/**",lambda r:r.fulfill(status=404,headers={"Access-Control-Allow-Origin":"*"}))
         page.route(raw+"index.json",lambda r:r.fulfill(json=data,headers={"Access-Control-Allow-Origin":"*"}))
         page.route(raw+e["path"]+"/factory.bin",lambda r:r.fulfill(body=image,content_type="application/octet-stream",headers={"Access-Control-Allow-Origin":"*"}))
         page.route("https://unpkg.com/esp-web-tools@10.1.0/dist/web/install-button.js?module",lambda r:r.fulfill(content_type="application/javascript",body="customElements.define('esp-web-install-button', class extends HTMLElement {});",headers={"Access-Control-Allow-Origin":"*"}))
@@ -48,6 +52,11 @@ try:
         for k in ["confirmBoard","confirmBackup","confirmExp"]: page.locator("#"+k).check()
         page.locator("#verify").click()
         page.wait_for_function("document.getElementById('verifyStatus').textContent.includes('SHA-256 mismatch')")
+        assert page.locator("esp-web-install-button").count()==0
+        page.unroute(raw+e["path"]+"/factory.bin")
+        page.route(raw+e["path"]+"/factory.bin",lambda r:r.fulfill(status=404,headers={"Access-Control-Allow-Origin":"*"}))
+        page.locator("#verify").click()
+        page.wait_for_function("document.getElementById('verifyStatus').textContent.includes('Firmware HTTP 404')")
         assert page.locator("esp-web-install-button").count()==0
         assert not errors,errors
         browser.close()
