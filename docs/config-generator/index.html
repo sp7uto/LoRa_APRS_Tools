@@ -357,12 +357,13 @@ function trackerParse(raw){
  check(c);return trackerShape(c);
 }
 function trackerBeaconDefault(i){return TRACKER_DEFAULTS.beacons[i]??{...TRACKER_DEFAULTS.beacons[0],symbol:"=",profileLabel:"POCIAG",smartBeaconSetting:2};}
-function trackerFill(c){
+function trackerFill(c,count=c?.beacons?.length){
  trackerShape(c);
  for(const k of Object.keys(TRACKER_DEFAULTS)){
   if(k==="beacons"||k==="lora"){for(let i=0;i<c[k].length;i++)for(const [key,val] of Object.entries(k==="beacons"?trackerBeaconDefault(i):TRACKER_DEFAULTS[k][i]))if(!trackerOwn(c[k][i],key))c[k][i][key]=trackerCopy(val)}
   else{if(!trackerOwn(c,k))c[k]={};for(const [key,val] of Object.entries(TRACKER_DEFAULTS[k]))if(!trackerOwn(c[k],key))c[k][key]=trackerCopy(val)}
  }
+ if(trackerFirmware(count).id==="sp7uto"&&!trackerOwn(c.bluetooth,"acceptOwnFrames"))c.bluetooth.acceptOwnFrames=true;
  return c;
 }
 function trackerKiss(c){if(!trackerOwn(c,"bluetooth"))c.bluetooth={};trackerRequire(trackerRecord(c.bluetooth),"Invalid Bluetooth section");Object.assign(c.bluetooth,{active:true,useBLE:true,useKISS:true,sendNMEA:false});if(!c.bluetooth.deviceName)c.bluetooth.deviceName=c.beacons[0].callsign;return c}
@@ -377,6 +378,7 @@ function trackerBuild(base,role,radio,board,mobile,password,extras,count=3){
  c.beacons=order.map(k=>{const p=trackerRoles[k];return {...TRACKER_DEFAULTS.beacons[0],callsign:base.toUpperCase()+"-"+p.ssid,symbol:p.symbol,overlay:"/",smartBeaconSetting:p.setting,profileLabel:p.label}});
  const rf=radio==="local"?{frequency:434855000,spreadingFactor:9,codingRate4:7,signalBandwidth:125000,power:10}:{frequency:433775000,spreadingFactor:12,codingRate4:5,signalBandwidth:125000,power:10};
  c.lora=Array.from({length:4},()=>trackerCopy(rf));c.wifiAP.password=password;c.bluetooth.deviceName=c.beacons[0].callsign;c.bluetooth.useBLE=true;c.bluetooth.useKISS=true;
+ if(count===4)c.bluetooth.acceptOwnFrames=true;
  if(board==="v3tnc")c.other.disableGPS=true;
  if(mobile)trackerKiss(c);return c;
 }
@@ -397,6 +399,10 @@ function trackerRfValid(r,board){
 function trackerValidate(c,board,confirmed,count=c?.beacons?.length){
  trackerShape(c);trackerRequire(c.beacons.length===trackerFirmware(count).beaconCount,"Profile count does not match target firmware / Liczba profili niezgodna z firmware");trackerRequire(confirmed===true,"Confirm RF/hardware settings / Potwierdź ustawienia RF i sprzętu");
  trackerRequire(["v3gps","v3tnc","other"].includes(board),"Select board");
+ if(trackerOwn(c.bluetooth??{},"acceptOwnFrames")){
+  trackerRequire(trackerFirmware(count).id==="sp7uto","Accept own frames is SP7UTO-only / pole dostępne tylko w forku SP7UTO");
+  trackerRequire(typeof c.bluetooth.acceptOwnFrames==="boolean","Invalid acceptOwnFrames / Nieprawidłowe acceptOwnFrames");
+ }
  const typeCheck=(obj,sample,p)=>{for(const [k,v] of Object.entries(sample))if(trackerOwn(obj,k)){const a=obj[k];trackerRequire(typeof a===typeof v&&(typeof a!=="number"||Number.isFinite(a))&&(typeof a!=="string"||(!/[\x00-\x1f\x7f]/.test(a)&&a.length<=512)),"Invalid field / Nieprawidłowe pole: "+p+"."+k)}};
  for(const k of Object.keys(TRACKER_DEFAULTS))if(k!=="beacons"&&k!=="lora"&&trackerOwn(c,k))typeCheck(c[k],TRACKER_DEFAULTS[k],k);
  for(let i=0;i<c.beacons.length;i++){
@@ -429,7 +435,7 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
  const diff=()=>{if(!working)return;el("trackerDiff").textContent=diffConfig(baseline,working).map(x=>x.path+": "+safeDiffValue(x.before,x.path)+" → "+safeDiffValue(x.after,x.path)).join("\n")||"Bez zmian / No changes"};
  const dirty=()=>{invalidate();diff();targetInfo();rfOverview()};
  const option=(v,l)=>new Option(l,String(v));
- const labels={callsign:"Callsign / Znak",symbol:"Symbol",overlay:"Overlay",micE:"Mic-E",comment:"Comment / Komentarz",status:"Status",profileLabel:"Profile label / Nazwa",smartBeaconActive:"SmartBeaconing",smartBeaconSetting:"SmartBeacon profile / Profil",gpsEcoMode:"GPS Eco Mode",frequency:"Frequency / Hz",spreadingFactor:"SF",codingRate4:"CR4",signalBandwidth:"BW / Hz",power:"Power / dBm",active:"Active / Włączony",deviceName:"Bluetooth device name",useBLE:"Bluetooth type",useKISS:"Protocol",sendNMEA:"GPS NMEA",disableGPS:"Disable GPS",nonSmartBeaconRate:"Fixed beacon interval / min",standingUpdateTime:"Standing update / min",sendAltitude:"Altitude",cadActive:"CAD",path:"APRS Path",sleepVoltage:"Sleep voltage / V"};
+ const labels={callsign:"Callsign / Znak",symbol:"Symbol",overlay:"Overlay",micE:"Mic-E",comment:"Comment / Komentarz",status:"Status",profileLabel:"Profile label / Nazwa",smartBeaconActive:"SmartBeaconing",smartBeaconSetting:"SmartBeacon profile / Profil",gpsEcoMode:"GPS Eco Mode",frequency:"Frequency / Hz",spreadingFactor:"SF",codingRate4:"CR4",signalBandwidth:"BW / Hz",power:"Power / dBm",active:"Active / Włączony",deviceName:"Bluetooth device name",useBLE:"Bluetooth type",useKISS:"Protocol",sendNMEA:"GPS NMEA",acceptOwnFrames:"Accept own frames (SP7UTO)",disableGPS:"Disable GPS",nonSmartBeaconRate:"Fixed beacon interval / min",standingUpdateTime:"Standing update / min",sendAltitude:"Altitude",cadActive:"CAD",path:"APRS Path",sleepVoltage:"Sleep voltage / V"};
  function rfOverview(){
   const root=el("trackerRfRows");root.replaceChildren();if(!working)return;
   const board=el("trackerBoard").value;
@@ -466,10 +472,10 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
    const section=text("details","");section.open=opened;section.append(text("summary",title));const grid=text("div","");grid.className="grid";grid.style.marginTop="12px";
    for(const [k,def] of Object.entries(sample)){
     const exists=trackerOwn(obj,k),value=obj[k],path=base+"."+k;
-    const label=text("label",(labels[k]||k)+(exists?"":" (missing / brak)"));
+    const label=text("label",(labels[k]||k)+(exists?"":k==="acceptOwnFrames"?" (default ON / domyślnie ON)":" (missing / brak)"));
     const choices=k==="smartBeaconSetting"?[[0,"Human / Runner"],[1,"Bicycle"],[2,"Car"]]:k==="spreadingFactor"?[5,6,7,8,9,10,11,12].map(x=>[x,x]):k==="codingRate4"?[5,6,7,8].map(x=>[x,"4/"+x]):k==="signalBandwidth"?[62500,125000,250000,500000].map(x=>[x,x/1000+" kHz"]):typeof def==="boolean"?[[true,k==="useBLE"?"BLE":k==="useKISS"?"KISS":"ON / Tak"],[false,k==="useBLE"?"Classic":k==="useKISS"?"TNC2":"OFF / Nie"]]:null;
     const input=document.createElement(choices?"select":"input");input.dataset.trackerPath=path;
-    if(choices){input.add(option("","— select / wybierz —"));for(const [v,l] of choices)input.add(option(v,l));input.value=exists?String(value):"";}
+    if(choices){input.add(option("","— select / wybierz —"));for(const [v,l] of choices)input.add(option(v,l));input.value=exists?String(value):k==="acceptOwnFrames"?"true":"";}
     else {input.type=typeof def==="number"?"number":secretPath(path)?"password":"text";if(typeof def==="number")input.step="any";input.value=exists&&value!==null&&typeof value!=="object"?String(value):"";input.placeholder=secretPath(path)?"":String(def);}
     if(exists&&typeof value!==typeof def)input.dataset.invalid="1";
     const commit=()=>{delete input.dataset.invalid;if((choices||typeof def==="number")&&input.value===""){input.dataset.invalid="1";dirty();return}const next=typeof def==="boolean"?input.value==="true":typeof def==="number"?Number(input.value):input.value;if(typeof next==="number"&&!Number.isFinite(next)){input.dataset.invalid="1";dirty();return}obj[k]=next;dirty()};
@@ -482,7 +488,8 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
   for(const k of Object.keys(TRACKER_DEFAULTS))if(k!=="beacons"&&k!=="lora"){
    // Missing section is only created by explicit fill; do not change an imported backup silently.
    if(!trackerOwn(working,k)){root.append(text("p",k+" — missing / brak (use Fill missing fields)"));continue}
-   group(k,working[k],TRACKER_DEFAULTS[k],k,["other","bluetooth"].includes(k));
+   const sample=k==="bluetooth"&&Number(el("trackerFirmware").value)===4?{...TRACKER_DEFAULTS[k],acceptOwnFrames:true}:TRACKER_DEFAULTS[k];
+   group(k,working[k],sample,k,["other","bluetooth"].includes(k));
   }
   diff();
  }
@@ -549,11 +556,11 @@ if(typeof module!=="undefined")module.exports={TRACKER_DEFAULTS,trackerParse,tra
   }catch(err){if(seq===importSequence&&device===el("deviceType").value)status.textContent=err.message}
   finally{input.value=""}
  };
- el("trackerUpgrade").onclick=()=>{trackerFill(working);render();dirty()};
+ el("trackerUpgrade").onclick=()=>{trackerFill(working,Number(el("trackerFirmware").value));render();dirty()};
  el("trackerReset").onclick=()=>{working=trackerCopy(baseline);render();dirty()};
- el("trackerKiss").onclick=()=>{try{trackerKiss(working);render();dirty()}catch(e){el("trackerResult").textContent=e.message}};
+ el("trackerKiss").onclick=()=>{try{trackerKiss(working);if(Number(el("trackerFirmware").value)===4&&!trackerOwn(working.bluetooth,"acceptOwnFrames"))working.bluetooth.acceptOwnFrames=true;render();dirty()}catch(e){el("trackerResult").textContent=e.message}};
  el("trackerBoard").onchange=()=>{invalidate();rfOverview()};
- el("trackerFirmware").onchange=()=>{updateRoles();invalidate()};
+ el("trackerFirmware").onchange=()=>{updateRoles();if(working)render();invalidate()};
  el("trackerAppend").onclick=()=>{try{trackerRequire(Number(el("trackerFirmware").value)===4&&working,"Select SP7UTO");trackerRequire(!el("trackerFields").querySelector("[data-invalid]"),"Correct invalid fields first");trackerAppendProfile(working,el("trackerAppendRole").value);render();dirty()}catch(e){el("trackerResult").textContent=e.message}};
  el("trackerConfirm").onchange=()=>{ready=false;el("trackerDownload").disabled=true};
  el("trackerReview").onclick=()=>{try{trackerRequire(!el("trackerFields").querySelector("[data-invalid]"),"Correct invalid fields / Popraw błędne pola");trackerValidate(working,el("trackerBoard").value,el("trackerConfirm").checked,Number(el("trackerFirmware").value));ready=true;el("trackerDownload").disabled=false;el("trackerResult").textContent="Validated / Sprawdzono. Restore and Save on matching tracker only."}catch(e){ready=false;el("trackerDownload").disabled=true;el("trackerResult").textContent=e.message}};

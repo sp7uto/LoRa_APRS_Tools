@@ -222,3 +222,9 @@ PL: Odnośniki prowadzą do niezależnego projektu aplikacji, nie do jej kodu ź
 PL: Wszystkie cztery profile radiowe są sprawdzane bezpośrednio z danych JSON. Poprawnych nie trzeba otwierać ani ponownie deklarować. Niezgodny profil (np. US 915 MHz na Heltec 430–440 MHz) jest wyróżniony. Użytkownik może go edytować lub świadomie skopiować pięć parametrów z innego zgodnego profilu, potwierdzając operację. Pozostałe pola i profile nie są zmieniane. Zgodność pasma nie oznacza automatycznej legalności transmisji.
 
 EN: All four RF slots are checked directly from imported JSON. Valid slots need no opening or re-entry. An incompatible slot (e.g. US 915 MHz on a 430–440 MHz Heltec) is marked. Edit it or explicitly confirm copying five RF parameters from another compatible slot. Other fields and profiles are unchanged. Band compatibility is not authorization to transmit.
+
+### Accept own frames (Tracker SP7UTO)
+
+PL: W sekcji Bluetooth forka dostępne jest `acceptOwnFrames` (domyślnie ON, także gdy pole nie istnieje w starszej kopii). Uzupełnij brakujące pola lub wybierz ON/OFF. Preset BLE/KISS zachowuje istniejący wybór. OFF wyłącza przekazywanie do aplikacji własnego beaconu BLE i odebranych ramek z własnymi skonfigurowanymi znakami wraz z SSID; nie blokuje transmisji RF. Oryginalny CA2RXU nie ma tego pola; eksport do niego z polem forka jest blokowany.
+
+EN: Tracker SP7UTO Bluetooth exposes `acceptOwnFrames`, default ON even if absent in a legacy backup. Fill missing fields or choose ON/OFF. BLE/KISS preset preserves existing choice. OFF suppresses local BLE beacon echo and received frames matching configured source callsigns including SSID to the app only; does not inhibit RF TX. Original CA2RXU has no such field; export with this fork-only field to original is blocked.

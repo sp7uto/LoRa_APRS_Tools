@@ -216,6 +216,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     route_page.wait_for_function("document.getElementById('trackerSource').textContent === 'tracker.json'")
     assert route_page.locator("#trackerFirmware").input_value() == "4"
     assert route_page.locator("#trackerMigration").is_visible()
+    assert route_page.locator('[data-tracker-path="bluetooth.acceptOwnFrames"]').input_value() == "true"
     assert route_page.locator("#trackerRfRows > div").count() == 4
     assert all("OK" in row.inner_text() for row in route_page.locator("#trackerRfRows > div").all())
     assert route_page.locator("#igateWorkspace").is_hidden()
@@ -232,6 +233,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     route_page.locator("#trackerAppend").click()
     assert route_page.locator('[data-tracker-path="beacons.3.profileLabel"]').input_value() == "POCIAG"
     assert route_page.locator('[data-tracker-path="beacons.3.comment"]').input_value() == source_comment
+    route_page.locator('[data-tracker-path="bluetooth.acceptOwnFrames"]').select_option("false")
     route_page.locator("#trackerConfirm").check()
     route_page.locator("#trackerReview").click()
     assert route_page.locator("#trackerDownload").is_enabled(), route_page.locator("#trackerResult").inner_text()
@@ -245,6 +247,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     assert migrated_json["beacons"][3]["callsign"] == "SP7UTO-6"
     assert migrated_json["lora"] == tracker["lora"]
     assert migrated_json["winlink"] == tracker["winlink"]
+    assert migrated_json["bluetooth"]["acceptOwnFrames"] is False
     route_page.close()
     # Existing fork config must never be exported to upstream.
     page.locator("#igateFirmware").select_option("ca2rxu")

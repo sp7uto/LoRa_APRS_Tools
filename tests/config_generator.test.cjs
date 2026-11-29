@@ -144,3 +144,14 @@ console.log("iGate firmware variant schema and migration tests passed");
  const fresh=trackerBuild("SP7UTO","train","local","v3gps",false,"example-password",["bike","runner","car"],4);
  assert.equal(fresh.beacons[0].profileLabel,"POCIAG");
 }
+
+{
+ const c=trackerBuild("SP7UTO","bike","local","v3gps",false,"example-password",undefined,4);
+ assert.equal(c.bluetooth.acceptOwnFrames,true);
+ c.bluetooth.acceptOwnFrames=false;trackerFill(c,4);assert.equal(c.bluetooth.acceptOwnFrames,false);
+ assert.doesNotThrow(()=>trackerValidate(c,"v3gps",true,4));
+ c.bluetooth.acceptOwnFrames="false";assert.throws(()=>trackerValidate(c,"v3gps",true,4));
+ const original=trackerBuild("SP7UTO","bike","local","v3gps",false,"example-password");
+ trackerFill(original,3);assert.equal(Object.hasOwn(original.bluetooth,"acceptOwnFrames"),false);
+ original.bluetooth.acceptOwnFrames=true;assert.throws(()=>trackerValidate(original,"v3gps",true,3));
+}
