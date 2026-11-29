@@ -142,6 +142,8 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     assert len(tracker["beacons"]) == 3 and len(tracker["lora"]) == 4
     assert tracker["bluetooth"]["useBLE"] and tracker["bluetooth"]["useKISS"]
     tracker["unknownFuture"] = {"x": True}
+    for beacon in tracker["beacons"]:
+        beacon["comment"] = "Test APRS comment"
     tracker["winlink"]["password"] = "private-tracker"
     tracker_path.write_text(json.dumps(tracker))
     page.locator("#trackerFile").set_input_files(str(tracker_path))
@@ -226,7 +228,10 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     route_page.wait_for_function("document.getElementById('trackerStatus').textContent.includes('iGate backup')")
     assert route_page.locator("#trackerSource").inner_text() == "tracker.json"
     route_page.locator("#trackerAppendRole").select_option("train")
+    source_comment = route_page.locator('[data-tracker-path="beacons.0.comment"]').input_value()
     route_page.locator("#trackerAppend").click()
+    assert route_page.locator('[data-tracker-path="beacons.3.profileLabel"]').input_value() == "POCIAG"
+    assert route_page.locator('[data-tracker-path="beacons.3.comment"]').input_value() == source_comment
     route_page.locator("#trackerConfirm").check()
     route_page.locator("#trackerReview").click()
     assert route_page.locator("#trackerDownload").is_enabled(), route_page.locator("#trackerResult").inner_text()

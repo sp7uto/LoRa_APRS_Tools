@@ -87,7 +87,7 @@ assert.throws(()=>trackerParse(JSON.stringify({...t,beacons:t.beacons.slice(0,1)
 assert(trackerBuild("SP7UTO","car","local","v3tnc",true,"example-password").other.disableGPS);
 console.log("Tracker generator schema, roles, import, validation tests passed");
 
-const train=trackerBuild("SP7UTO","train","local","v3gps",true,"example-password",["car","bike"]);assert.equal(train.beacons[0].symbol,"=");assert.equal(train.beacons[0].overlay,"/");assert.equal(train.beacons[0].callsign,"SP7UTO-6");assert.equal(train.bluetooth.deviceName,"SP7UTO-6");assert.equal(train.beacons[0].profileLabel,"Train");assert.equal(train.beacons[1].callsign,"SP7UTO-9");assert.equal(train.beacons[2].callsign,"SP7UTO-4");assert.doesNotThrow(()=>trackerValidate(train,"v3gps",true));assert.throws(()=>trackerBuild("SP7UTO","train","local","v3gps",true,"example-password",["train","bike"]));console.log("Train profile and three-slot selection tests passed");
+const train=trackerBuild("SP7UTO","train","local","v3gps",true,"example-password",["car","bike"]);assert.equal(train.beacons[0].symbol,"=");assert.equal(train.beacons[0].overlay,"/");assert.equal(train.beacons[0].callsign,"SP7UTO-6");assert.equal(train.bluetooth.deviceName,"SP7UTO-6");assert.equal(train.beacons[0].profileLabel,"POCIAG");assert.equal(train.beacons[1].callsign,"SP7UTO-9");assert.equal(train.beacons[2].callsign,"SP7UTO-4");assert.doesNotThrow(()=>trackerValidate(train,"v3gps",true));assert.throws(()=>trackerBuild("SP7UTO","train","local","v3gps",true,"example-password",["train","bike"]));console.log("Train profile and three-slot selection tests passed");
 
 const four=trackerBuild("SP7UTO","bike","local","v3gps",false,"example-password",["runner","car"],4);
 assert.equal(four.beacons.length,4);assert.equal(four.beacons[3].callsign,"SP7UTO-6");assert.equal(four.beacons[3].symbol,"=");assert.doesNotThrow(()=>trackerValidate(four,"v3gps",true,4));assert.throws(()=>trackerValidate(four,"v3gps",true,3));assert.equal(trackerParse(JSON.stringify(four)).beacons.length,4);trackerFill(four);console.log("Four-slot target tests passed");
@@ -126,4 +126,21 @@ console.log("iGate firmware variant schema and migration tests passed");
  assert.equal(trackerRfValid(TRACKER_DEFAULTS.lora[1],"v3gps"),true);
  assert.equal(trackerRfValid(TRACKER_DEFAULTS.lora[2],"v3gps"),true);
  assert.equal(trackerRfValid(TRACKER_DEFAULTS.lora[3],"v3gps"),false);
+}
+
+// Migration inherits the existing comment verbatim; the three source profiles stay intact.
+{
+ const c=trackerBuild("SP7UTO","bike","local","v3gps",false,"example-password");
+ c.beacons[0].comment="  LoRa APRS SP7UTO  ";
+ c.beacons[1].comment="Other comment";
+ c.beacons[2].comment="Third comment";
+ const original=JSON.stringify(c);
+ trackerAppendProfile(c,"train");
+ assert.equal(c.beacons[3].comment,"  LoRa APRS SP7UTO  ");
+ assert.equal(c.beacons[3].profileLabel,"POCIAG");
+ c.beacons.pop();assert.equal(JSON.stringify(c),original);
+ c.beacons[0].comment="";trackerAppendProfile(c,"train");
+ assert.equal(c.beacons[3].comment,"Other comment");
+ const fresh=trackerBuild("SP7UTO","train","local","v3gps",false,"example-password",["bike","runner","car"],4);
+ assert.equal(fresh.beacons[0].profileLabel,"POCIAG");
 }

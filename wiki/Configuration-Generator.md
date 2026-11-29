@@ -98,6 +98,10 @@ PL: Profil kolejowy wykorzystuje standardowy symbol lokomotywy `/=` (tabela `/`,
 
 [APRS symbol table](https://www.aprspedia.com/doku.php?id=reference%3Aaprs_symbol_tables)
 
+PL: Podczas dodawania czwartego profilu generator kopiuje pierwszy niepusty komentarz APRS z istniejących profili, bez modyfikowania jego treści. Jeśli wszystkie komentarze są puste, nowy pozostaje pusty. Etykieta profilu kolejowego to `POCIAG` (ASCII); dotyczy także nowych konfiguracji. Pozostałe trzy profile nie są zmieniane. Komentarz i etykietę można następnie edytować.
+
+EN: When appending the fourth profile, the generator copies the first non-empty APRS comment from the existing profiles verbatim. If all comments are empty, the new comment remains empty. The train profile label is `POCIAG` (ASCII), including new configurations. The three existing profiles remain unchanged. The comment and label can then be edited.
+
 ## Migracja CA2RXU → SP7UTO / Migration from CA2RXU to SP7UTO
 
 PL: Wspólny [konfigurator](https://sp7uto.github.io/LoRa_APRS_Tools/config-generator/) pozwala wczytać oryginalny JSON CA2RXU i przygotować osobny plik dla eksperymentalnego forka SP7UTO. Nie zmienia pliku wejściowego ani firmware urządzenia. Wybierz właściwy typ urządzenia, zaimportuj kopię i ustaw docelowy firmware SP7UTO. 

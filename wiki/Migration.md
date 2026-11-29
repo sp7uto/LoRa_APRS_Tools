@@ -13,3 +13,7 @@ Tools CI [46215129166](https://github.com/sp7uto/LoRa_APRS_Tools/actions/runs/46
 PL: Najpierw wybierz Tracker / TNC albo iGate / Digipeater, następnie docelowy firmware. Wczytaj istniejący JSON. Import korzysta z walidatora wybranego urządzenia, nie z nazwy pliku ani przycisku; błędny typ jest odrzucany w aktywnym panelu. Wybrany SP7UTO pozostaje aktywny po wczytaniu trzech profili CA2RXU; wybierz brakujący profil, kliknij Dodaj profil, sprawdź i eksportuj. Oryginał pozostaje bez zmian.
 
 EN: Choose the device and target firmware first, then import existing JSON. Import uses the selected device's validator, not filename or button; mismatched type is rejected in the active panel. SP7UTO remains selected when importing a three-slot CA2RXU backup; append a profile, validate and export. Original remains unchanged.
+
+PL: Podczas dodawania czwartego profilu generator kopiuje pierwszy niepusty komentarz APRS z istniejących profili, bez modyfikowania jego treści. Jeśli wszystkie komentarze są puste, nowy pozostaje pusty. Etykieta profilu kolejowego to `POCIAG` (ASCII); dotyczy także nowych konfiguracji. Pozostałe trzy profile nie są zmieniane. Komentarz i etykietę można następnie edytować.
+
+EN: When appending the fourth profile, the generator copies the first non-empty APRS comment from the existing profiles verbatim. If all comments are empty, the new comment remains empty. The train profile label is `POCIAG` (ASCII), including new configurations. The three existing profiles remain unchanged. The comment and label can then be edited.
