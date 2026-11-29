@@ -1,0 +1,35 @@
+name: Publish Tools Wiki
+on:
+  push:
+    branches: [main]
+    paths: ['wiki/**', '.github/workflows/publish-wiki.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tools-wiki
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synchronize initialized Wiki
+        env:
+          TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.wiki.git"
+          git clone --quiet "$url" "$RUNNER_TEMP/wiki-live"
+          cd "$RUNNER_TEMP/wiki-live"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          cp "$GITHUB_WORKSPACE"/wiki/*.md .
+          git add -- *.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: sync Tools Wiki PL/EN"
+            git push origin HEAD
+          fi
