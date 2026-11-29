@@ -1,0 +1,15 @@
+{
+  "project": "igate",
+  "target": "ttgo-t-beam-v1_2",
+  "label": "LILYGO T-Beam V1.2",
+  "chip": "esp32",
+  "flashMB": 4,
+  "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
+  "factorySHA256": "86270426e01a43c056b4d1225eb66f4994f9d5b4f4194b55937e3f9c2d94765b",
+  "otaSHA256": "ec518f27b78be1456ab4ed2214763ebdd540c487e54afc9def42500a1e433f6d",
+  "bytes": 4128768,
+  "spiffsOffset": 3997696,
+  "otaSlot": true,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32"
+}

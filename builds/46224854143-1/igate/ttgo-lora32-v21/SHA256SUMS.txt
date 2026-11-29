@@ -1,0 +1,2 @@
+aaf7edd5ab888ba74b60ca2ccf6a8e8888f71a1b9229c078dd619b882df9395c  factory.bin
+a526da771c411024dcc483908730fe08bbdde78f71ce8b995402b7c4b4f038cb  ota_update.bin
