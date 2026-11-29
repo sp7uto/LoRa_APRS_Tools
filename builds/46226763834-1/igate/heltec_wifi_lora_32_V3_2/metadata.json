@@ -1,0 +1,15 @@
+{
+  "project": "igate",
+  "target": "heltec_wifi_lora_32_V3_2",
+  "label": "Heltec WiFi LoRa 32 V3.2",
+  "chip": "esp32s3",
+  "flashMB": 8,
+  "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
+  "factorySHA256": "c87ea7edf85f7c8ab72d6bcb52ef4d56118c5eea6c5eac9fe443f4b6cbee66b3",
+  "otaSHA256": "9786d16a4b851ecba1bca4c6a217c426b2779b440bd525323a6acb2f8bc51542",
+  "bytes": 4128768,
+  "spiffsOffset": 3997696,
+  "otaSlot": true,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32-S3"
+}
