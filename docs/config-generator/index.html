@@ -53,6 +53,7 @@ const FORK_AP_KEYS=["dhcp","ip","gateway","subnet","dns1","dns2"],FORK_TNC_KEYS=
 function igateFirmware(id="sp7uto"){requireValue(Object.prototype.hasOwnProperty.call(IGATE_FIRMWARES,id),"Unknown iGate firmware");return IGATE_FIRMWARES[id]}
 function igateForkFields(c){
  const paths=[];
+ if(own(c,"rfProfiles"))paths.push("rfProfiles");
  if(own(c.wifi,"aprsFailover"))paths.push("wifi.aprsFailover");
  c.wifi.AP.forEach((n,i)=>FORK_AP_KEYS.forEach(k=>{if(own(n,k))paths.push("wifi.AP."+i+"."+k)}));
  if(record(c.tnc))FORK_TNC_KEYS.forEach(k=>{if(own(c.tnc,k))paths.push("tnc."+k)});
@@ -162,6 +163,7 @@ function buildConfig(v){
   c.webadmin={active:true,username:"admin",password:v.adminPassword};c.ota={username:"admin",password:v.otaPassword};
   c.ntp.gmtCorrection=+v.tz;requireValue(Number.isFinite(c.ntp.gmtCorrection)&&Math.abs(c.ntp.gmtCorrection)<=14,"GMT offset invalid.");
   if(v.mobileTnc===true){requireValue(v.mobileTrust===true,"Confirm trusted LAN/VPN / Potwierdź zaufaną LAN/VPN.");applyMobileTnc(c,fw.id);if(fw.tncPolicy){requireValue(validTncList(v.mobileAllowlist??""),"Invalid TCP IPv4 allowlist");c.tnc.tcpAllowlist=v.mobileAllowlist??""}else requireValue(!(v.mobileAllowlist??"").trim(),"TCP allowlist requires SP7UTO")}
+  if(fw.staticWiFi){igateRfInit(c);const slot=[433775000,434855000,439912500].indexOf(c.lora.rxFreq);if(slot>=0&&IGATE_RF_KEYS.filter(k=>k!=="power").every(k=>c.rfProfiles.profiles[slot][k]===c.lora[k])){c.rfProfiles.profiles[slot]=igateRfCapture(c.lora,c.rfProfiles.profiles[slot].label);igateRfSelect(c,slot+1);}}
   return assertIgateTarget(c,fw.id);
 }
 
@@ -184,6 +186,20 @@ function diffConfig(a,b,p=[]){if(same(a,b))return [];if(record(a)&&record(b)){re
 function secretPath(p){return /password|passcode|secret|token|key|credential/i.test(p)}
 function safeDiffValue(v,p){if(v===undefined)return "—";if(secretPath(p)||typeof v==="object"&&v!==null)return "•••• / structured value";return JSON.stringify(v)}
 function upgradeWiFi(c,id="sp7uto"){requireValue(igateFirmware(id).staticWiFi,"Wi-Fi extension requires SP7UTO");for(const n of c.wifi.AP)for(const k of ["dhcp","ip","gateway","subnet","dns1","dns2"])if(!own(n,k))n[k]=k==="dhcp"?true:"";if(!own(c.wifi,"aprsFailover"))c.wifi.aprsFailover=false}
+const IGATE_RF_KEYS=["rxFreq","rxSpreadingFactor","rxCodingRate4","rxSignalBandwidth","txFreq","txSpreadingFactor","txCodingRate4","txSignalBandwidth","power"];
+function igateRfCapture(lora,label){return {label,...Object.fromEntries(IGATE_RF_KEYS.map(k=>[k,lora[k]]))}}
+function igateRfPreset(label,f,s,c){return {label,rxFreq:f,txFreq:f,rxSpreadingFactor:s,txSpreadingFactor:s,rxCodingRate4:c,txCodingRate4:c,rxSignalBandwidth:125000,txSignalBandwidth:125000,power:10}}
+function igateRfValid(p){return record(p)&&typeof p.label==="string"&&/^[A-Za-z0-9_-]{1,16}$/.test(p.label)&&IGATE_RF_KEYS.every(k=>Number.isInteger(p[k]))&&["rx","tx"].every(k=>p[k+"Freq"]>=137000000&&p[k+"Freq"]<=1020000000&&p[k+"SpreadingFactor"]>=5&&p[k+"SpreadingFactor"]<=12&&p[k+"CodingRate4"]>=5&&p[k+"CodingRate4"]<=8&&[62500,125000,250000,500000].includes(p[k+"SignalBandwidth"]))&&p.power>=2&&p.power<=30}
+function igateRfBankValid(c){const b=c.rfProfiles;return record(b)&&Number.isInteger(b.selected)&&b.selected>=1&&b.selected<=4&&Array.isArray(b.profiles)&&b.profiles.length===4&&b.profiles.every(igateRfValid)&&IGATE_RF_KEYS.every(k=>b.profiles[b.selected-1][k]===c.lora[k])}
+function igateRfInit(c){
+ if(own(c,"rfProfiles")){requireValue(igateRfBankValid(c),"Invalid or inconsistent RF profile bank / Niespójne profile RF");return c}
+ const custom=igateRfCapture(c.lora,"CUSTOM");requireValue(igateRfValid(custom),"Complete the existing RX/TX parameters before migration / Uzupełnij dotychczasowe RX/TX");
+ c.rfProfiles={selected:4,profiles:[igateRfPreset("EU",433775000,12,5),igateRfPreset("PL",434855000,9,7),igateRfPreset("UK",439912500,12,5),custom]};return c;
+}
+function igateRfSelect(c,slot){
+ requireValue(igateRfBankValid(c)&&Number.isInteger(slot)&&slot>=1&&slot<=4,"Invalid RF profile selection");
+ c.rfProfiles.selected=slot;const p=c.rfProfiles.profiles[slot-1];for(const k of IGATE_RF_KEYS)c.lora[k]=p[k];return c;
+}
 function migrateIgate(c,id="sp7uto"){
  requireValue(igateFirmware(id).staticWiFi,"Migration requires SP7UTO / Wybierz SP7UTO");
  requireValue(c.tnc===undefined||record(c.tnc),"Invalid TNC section / Nieprawidłowa sekcja TNC");
@@ -191,6 +207,7 @@ function migrateIgate(c,id="sp7uto"){
  upgradeWiFi(next,id);
  if(!own(next,"tnc"))next.tnc=copy(igateDefaults(id).tnc);
  for(const k of FORK_TNC_KEYS)if(!own(next.tnc,k))next.tnc[k]=DEFAULTS.tnc[k];
+ igateRfInit(next);
  return next;
 }
 function applyProfile(c,mode,id="sp7uto"){
@@ -204,6 +221,7 @@ function applyProfile(c,mode,id="sp7uto"){
 }
 function validateEdited(original,c,confirmRF,confirmTnc=false,id="sp7uto"){
  assertIgateTarget(c,id);
+ if(own(c,"rfProfiles"))requireValue(igateRfBankValid(c),"Invalid or inconsistent RF profile bank / Niespójne profile RF");
  requireValue(callsignInputOK(c.callsign)&&callsignInputOK(c.tacticalCallsign??"",true),callsignError);
  const d=diffConfig(original,c);
  const touched=p=>d.some(x=>x.path===p||x.path.startsWith(p+".")||p.startsWith(x.path+"."));
@@ -244,7 +262,7 @@ function validateEdited(original,c,confirmRF,confirmTnc=false,id="sp7uto"){
  return d;
 }
 
-if(typeof module!=="undefined")module.exports={buildConfig,ipv4,staticOK,parseBackup,diffConfig,upgradeWiFi,migrateIgate,applyProfile,validateEdited,safeDiffValue,parseCoordinate,callsignInputOK,applyMobileTnc,mobileInfo,tncTrustNeeded,validTncList,igateFirmware,igateDefaults,igateForkFields,assertIgateTarget};
+if(typeof module!=="undefined")module.exports={buildConfig,ipv4,staticOK,parseBackup,diffConfig,upgradeWiFi,migrateIgate,applyProfile,validateEdited,safeDiffValue,parseCoordinate,callsignInputOK,applyMobileTnc,mobileInfo,tncTrustNeeded,validTncList,igateFirmware,igateDefaults,igateForkFields,assertIgateTarget,igateRfInit,igateRfSelect,igateRfBankValid};
 </script><script>
 const $=id=>document.getElementById(id);let lang="pl",generated=null;
 const currentIgate=()=>igateFirmware($("igateFirmware").value);
@@ -296,7 +314,11 @@ function field(p,sample,parent){
   if(isCall&&!callsignInputOK(next,p[0]==="tacticalCallsign")){putPath(edited,p,next);input.dataset.invalid="1";input.setCustomValidity(callsignError);dirtyEdit();return}
   input.setCustomValidity("");
   if(type==="number"&&!Number.isFinite(next)){input.dataset.invalid="1";dirtyEdit();return}
-  putPath(edited,p,next);dirtyEdit();
+  if(p[0]==="rfProfiles"&&p.at(-1)==="label"&&!/^[A-Za-z0-9_-]{1,16}$/.test(next)){input.dataset.invalid="1";dirtyEdit();return}
+  putPath(edited,p,next);
+  if(p[0]==="lora"&&IGATE_RF_KEYS.includes(p[1])&&record(edited.rfProfiles)&&Array.isArray(edited.rfProfiles.profiles)&&Number.isInteger(edited.rfProfiles.selected)&&edited.rfProfiles.profiles[edited.rfProfiles.selected-1])edited.rfProfiles.profiles[edited.rfProfiles.selected-1][p[1]]=next;
+  if(p[0]==="rfProfiles"||p[0]==="lora"){const sel=$("igateRfSelected");if(sel&&igateRfBankValid(edited))edited.rfProfiles.profiles.forEach((r,i)=>sel.options[i].textContent=(i+1)+" — "+r.label+" · RX "+r.rxFreq+" Hz")}
+  dirtyEdit();
  };
  input.addEventListener("input",commit);input.addEventListener("change",commit);
  label.append(input);if(axis){const hint=create("small","DD / DDM / DMS / APRS");label.append(hint);input.addEventListener("input",()=>{try{hint.textContent="DD: "+parseCoordinate(input.value,axis).toFixed(8)+"°"}catch(e){hint.textContent=e.message}})}parent.append(label);
@@ -316,6 +338,22 @@ function renderEditor(){
  const sections=["aprs_is","beacon","lora","digi","ntp","display","webadmin","ota","other","battery","mqtt","syslog","tnc","wxsensor","remoteManagement"];
  for(const key of sections){if(own(edited,key)&&!record(edited[key]))continue;
  const detail=create("details");if(key==="tnc"&&fw.tncPolicy){detail.append(create("p","TCP injection OFF by default / domyślnie tylko odbiór. Set exact client IPv4 list before enabling injection; no CIDR. MQTT stats requires configured MQTT. / Przed nadawaniem podaj adresy klientów."))}detail.open=["aprs_is","beacon","lora","digi"].includes(key)||(key==="tnc"&&edited.tnc?.enableServer===true);detail.append(create("summary",key));const grid=create("div");grid.className="grid";grid.style.marginTop="12px";
+ if(key==="lora"&&fw.staticWiFi){
+  const panel=create("div");panel.className="network";
+  panel.append(create("strong","RF profiles / Profile radiowe"));
+  if(!own(edited,"rfProfiles")){
+   const add=create("button","Initialize 4 RF profiles / Utwórz 4 profile RF");add.type="button";
+   add.onclick=()=>{try{requireValue(!$("editFields").querySelector("[data-invalid]"),"Correct invalid fields first");igateRfInit(edited);renderEditor();dirtyEdit()}catch(e){$("editResult").textContent=e.message}};panel.append(create("p","Current RX/TX will be preserved as CUSTOM / Obecny RX/TX pozostanie jako CUSTOM."),add);
+  }else if(igateRfBankValid(edited)){
+   const label=create("label","Default LoRa profile / Domyślny profil radiowy"),sel=create("select");sel.id="igateRfSelected";
+   edited.rfProfiles.profiles.forEach((p,i)=>sel.add(new Option((i+1)+" — "+p.label+" · RX "+p.rxFreq+" Hz",String(i+1))));
+   sel.value=String(edited.rfProfiles.selected);sel.onchange=()=>{try{requireValue(!$("editFields").querySelector("[data-invalid]"),"Correct invalid fields first");igateRfSelect(edited,Number(sel.value));renderEditor();dirtyEdit()}catch(e){sel.value=String(edited.rfProfiles.selected);$("editResult").textContent=e.message}};
+   label.append(sel);panel.append(label);
+   field(["rfProfiles","profiles",edited.rfProfiles.selected-1,"label"],"CUSTOM",panel);
+   panel.append(create("p","Edit the selected slot below; leave the desired startup slot selected. RX/TX enable and CAD are global. / Edytuj wybrany slot poniżej. Pozostaw wybrany profil startowy; RX/TX i CAD są globalne."));
+  }else panel.append(create("p","Invalid or inconsistent RF profile bank — export blocked / Niespójny bank RF — eksport zablokowany."));
+  detail.append(panel);
+ }
  for(const [k,v] of Object.entries(defaults[key]))field([key,k],v,grid);
  detail.append(grid);target.append(detail)}
  showChanges();

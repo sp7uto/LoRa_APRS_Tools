@@ -92,6 +92,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     page.locator("#reviewEdit").click()
     assert page.locator("#downloadEdit").is_enabled(), page.locator("#editResult").inner_text()
     page.locator("#upgradeWifi").click()
+    assert page.locator("#igateRfSelected").count() == 1
     page.locator('[data-path="wifi.AP.0.dhcp"]').select_option("true")
     page.locator('[data-path="beacon.comment"]').fill("Modified beacon")
     page.locator('[data-path="beacon.latitude"]').fill("52°15′30″ N")
