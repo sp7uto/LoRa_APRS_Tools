@@ -1,0 +1,15 @@
+{
+  "project": "tracker",
+  "target": "heltec_wireless_stick_lite_v3_TNC",
+  "label": "Heltec Wireless Stick Lite V3 TNC",
+  "chip": "esp32s3",
+  "flashMB": 8,
+  "commit": "f930cae38f4ee87b9f1ae0af3108ea5e9a3bbcbc",
+  "factorySHA256": "f004b10433561243e128d60a31a7fe82f930aa9b9a9dff06b4b5709291df01bb",
+  "otaSHA256": "c72bf8f13ebd0b2d4e4b57065f1f3e4fc732881d47ed08f942fe4bc17bdb3131",
+  "bytes": 4128768,
+  "spiffsOffset": 3211264,
+  "otaSlot": false,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32-S3"
+}

@@ -1,0 +1,15 @@
+{
+  "project": "tracker",
+  "target": "heltec_wifi_lora_32_V3_TNC",
+  "label": "Heltec WiFi LoRa 32 V3/V3.1 TNC (no GPS)",
+  "chip": "esp32s3",
+  "flashMB": 8,
+  "commit": "f930cae38f4ee87b9f1ae0af3108ea5e9a3bbcbc",
+  "factorySHA256": "7b373b71a587d230192f993457f585f3f4d0ee016d2565f65525b1f1758401cf",
+  "otaSHA256": "c75b9bff1367699a804b4c80786a46dac0e008398c3ed840eccaffc744089361",
+  "bytes": 4128768,
+  "spiffsOffset": 3211264,
+  "otaSlot": false,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32-S3"
+}

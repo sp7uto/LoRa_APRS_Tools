@@ -1,0 +1,15 @@
+{
+  "project": "tracker",
+  "target": "heltec_wireless_tracker",
+  "label": "Heltec Wireless Tracker",
+  "chip": "esp32s3",
+  "flashMB": 8,
+  "commit": "f930cae38f4ee87b9f1ae0af3108ea5e9a3bbcbc",
+  "factorySHA256": "0f53a30239f392f597e834bedfe747cf8b86a07734ffc0949d3d7bf11777937b",
+  "otaSHA256": "e26fcaacb29df37a8068274bbe1714482c7a0c1f37ea8636764437b79b4141d2",
+  "bytes": 4128768,
+  "spiffsOffset": 3211264,
+  "otaSlot": false,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32-S3"
+}
