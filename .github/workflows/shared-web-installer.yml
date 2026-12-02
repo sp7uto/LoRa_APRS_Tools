@@ -109,7 +109,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [plan,build]
-    if: ${{ always() && github.event_name != 'pull_request' && needs.plan.result == 'success' && !cancelled() }}
+    if: ${{ github.event_name != 'pull_request' && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -170,5 +170,7 @@ jobs:
               data=read(entry["path"]+"/factory.bin")
               assert len(data)==entry["bytes"], entry["path"]
               assert hashlib.sha256(data).hexdigest()==entry["factorySHA256"], entry["path"]
+              ota=read(entry["path"]+"/ota_update.bin")
+              assert hashlib.sha256(ota).hexdigest()==entry["otaSHA256"], entry["path"]
               print("PUBLIC_DOWNLOAD_OK",entry["path"],flush=True)
           PY
