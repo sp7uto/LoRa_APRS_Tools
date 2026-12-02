@@ -168,7 +168,12 @@ console.log("iGate firmware variant schema and migration tests passed");
 {
  const {igateRfInit,igateRfSelect,igateRfBankValid,igateDefaults,validateEdited}=ctx.module.exports;
  const old=igateDefaults("ca2rxu");old.lora.rxFreq=434855000;old.lora.rxSpreadingFactor=9;old.lora.rxCodingRate4=7;old.lora.txActive=false;
- const c=JSON.parse(JSON.stringify(old));igateRfInit(c);assert.equal(c.rfProfiles.selected,4);assert.deepEqual(c.lora,old.lora);assert(igateRfBankValid(c));
+ const c=JSON.parse(JSON.stringify(old));
+ const originalLoRa=structuredClone(c.lora);
+ igateRfInit(c);
+ assert.equal(c.rfProfiles.selected,4);
+ assert.deepEqual(structuredClone(c.lora),originalLoRa);
+ assert(igateRfBankValid(c));
  igateRfSelect(c,2);assert.equal(c.lora.rxFreq,434855000);assert.equal(c.lora.txFreq,434855000);assert.equal(c.lora.txActive,false);assert.equal(c.lora.cadActive,old.lora.cadActive);assert(igateRfBankValid(c));
  assert.doesNotThrow(()=>validateEdited(old,c,true,false,"sp7uto"));assert.throws(()=>validateEdited(old,c,true,false,"ca2rxu"));c.lora.rxFreq=433775000;assert(!igateRfBankValid(c));assert.throws(()=>validateEdited(old,c,true,false,"sp7uto"));
 }
