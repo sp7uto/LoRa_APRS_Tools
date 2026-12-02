@@ -8,13 +8,21 @@ on:
       - 'docs/web-installer/**'
       - 'docs/config-generator/**'
       - '.github/workflows/shared-web-installer.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'tests/**'
+      - 'docs/web-installer/**'
+      - 'docs/config-generator/**'
+      - '.github/workflows/shared-web-installer.yml'
   workflow_dispatch:
   schedule:
     - cron: '23 3 * * 1'
 permissions:
   contents: read
 concurrency:
-  group: shared-web-installer
+  group: shared-web-installer${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || '' }}
   cancel-in-progress: false
 jobs:
   plan:
@@ -40,6 +48,7 @@ jobs:
           python tests/test_web_installer_browser.py
           python tests/config_generator_browser.py
       - id: plan
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
@@ -51,6 +60,7 @@ jobs:
           echo "tracker=$tracker" >> "$GITHUB_OUTPUT"
           echo "matrix=$(python3 -c 'import json; print(json.dumps(json.load(open("docs/web-installer/boards.json")),separators=(",",":")))')" >> "$GITHUB_OUTPUT"
   build:
+    if: github.event_name != 'pull_request'
     needs: plan
     runs-on: ubuntu-24.04
     strategy:
@@ -99,7 +109,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [plan,build]
-    if: ${{ always() && needs.plan.result == 'success' && !cancelled() }}
+    if: ${{ always() && github.event_name != 'pull_request' && needs.plan.result == 'success' && !cancelled() }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
