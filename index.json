@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "run": "46234066357-1",
+  "run": "46819099876-1",
   "channel": "experimental",
   "entries": [
     {
@@ -9,15 +9,15 @@
       "label": "Heltec WiFi LoRa 32 V3/V3.1",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
-      "factorySHA256": "59e0086d8c130e1d0fc6667873a5b8a131c7cc42152ecc9b8878ffc29ddcba8a",
-      "otaSHA256": "6eca0c8386cb8ecc420d2762a25b4dc3892bbdfe11ecad916e63ec39c5874c5e",
+      "commit": "d82f00c2f43002e69ddb8dedf1b6cd9634a0c348",
+      "factorySHA256": "e07f824385fd92174d7f03e28964fccc4a1821ced601785d9d17545d69a044e5",
+      "otaSHA256": "bd7e4104d2d01691e0dbb6227041e60ab5917e5bdb7b07269ab97b2c2fa987e4",
       "bytes": 4128768,
       "spiffsOffset": 3997696,
       "otaSlot": true,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/igate/heltec_wifi_lora_32_V3"
+      "path": "builds/46819099876-1/igate/heltec_wifi_lora_32_V3"
     },
     {
       "project": "igate",
@@ -25,15 +25,15 @@
       "label": "Heltec WiFi LoRa 32 V3.2",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
-      "factorySHA256": "5be7d6b20f905813aad39dfc4f0c8ef5eab28f8e6a7d9be31ffd343a97311ac5",
-      "otaSHA256": "9ca76951cef432a25b432041a40288e6a0aea86d4aff39d44c060acf75a05892",
+      "commit": "d82f00c2f43002e69ddb8dedf1b6cd9634a0c348",
+      "factorySHA256": "c41c1b747794413eabb2f24c208338c556304a0ca7ad9e89bd1d715255435ebe",
+      "otaSHA256": "694b27f78c0bbdbf3de509e8c16463b91a30cfe479bf8a5a7103fa332c518765",
       "bytes": 4128768,
       "spiffsOffset": 3997696,
       "otaSlot": true,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/igate/heltec_wifi_lora_32_V3_2"
+      "path": "builds/46819099876-1/igate/heltec_wifi_lora_32_V3_2"
     },
     {
       "project": "igate",
@@ -41,15 +41,15 @@
       "label": "Heltec Wireless Tracker",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
-      "factorySHA256": "a8b0c5bacd8e76f2b182f2ff6c29f8a5a63d0baf26e9a5238985131710698329",
-      "otaSHA256": "66d2cf5a958958b2a9311dd05525e7cd35f8bc268a08cb0ee0bd8f7662b38ec9",
+      "commit": "d82f00c2f43002e69ddb8dedf1b6cd9634a0c348",
+      "factorySHA256": "b025ce1de9f3274a3839801b62083cbf4c5e6b23769e7bca24418e239a20a7db",
+      "otaSHA256": "06f66b54cd7b4e63ce776cb63a223fb9192673b84ff1f3fdd2dd5459e0baf5d3",
       "bytes": 4128768,
       "spiffsOffset": 3997696,
       "otaSlot": true,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/igate/heltec_wireless_tracker"
+      "path": "builds/46819099876-1/igate/heltec_wireless_tracker"
     },
     {
       "project": "igate",
@@ -57,15 +57,15 @@
       "label": "Heltec Wireless Stick Lite V3",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
-      "factorySHA256": "bdc9cce3a61d52711705bd4d559a5da5052b15a2a75f59a0c4ad249e2af1a942",
-      "otaSHA256": "34cc1514498bdb40988c250af089ad1cefda2df567b6477cca062810dcbcef67",
+      "commit": "d82f00c2f43002e69ddb8dedf1b6cd9634a0c348",
+      "factorySHA256": "1cc9e6e84a6a37c1baa2afb7687aa5f8926002d743b7e208eaa12ca6cc58abaf",
+      "otaSHA256": "076a28b32300e1975bdfb3ed39876f3eec12c3d3894e8b428398bf617f68561b",
       "bytes": 4128768,
       "spiffsOffset": 3997696,
       "otaSlot": true,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/igate/heltec_wireless_stick_lite_v3"
+      "path": "builds/46819099876-1/igate/heltec_wireless_stick_lite_v3"
     },
     {
       "project": "igate",
@@ -73,15 +73,15 @@
       "label": "LILYGO LoRa32 V2.1 433 MHz",
       "chip": "esp32",
       "flashMB": 4,
-      "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
-      "factorySHA256": "c70ec10bdc8e0535027eb11543abf3869c58ee67d9d4a9ec79ba58a8e7a24b40",
-      "otaSHA256": "d86200c92e572dd65bfe965be54cf1823c7ca0af08ed4241a13cd40d536aed27",
+      "commit": "d82f00c2f43002e69ddb8dedf1b6cd9634a0c348",
+      "factorySHA256": "5b157c18046366910d57a169ee0ca0ef0b8bba9e3f7d8fe5f32fe3ddc1ccd2b2",
+      "otaSHA256": "4d0fb65e8faa7750b352fb14739f2bee4eaa58272ce488e172f99aa3c600dc9a",
       "bytes": 4128768,
       "spiffsOffset": 3997696,
       "otaSlot": true,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32",
-      "path": "builds/46234066357-1/igate/ttgo-lora32-v21"
+      "path": "builds/46819099876-1/igate/ttgo-lora32-v21"
     },
     {
       "project": "igate",
@@ -89,15 +89,15 @@
       "label": "LILYGO T3-S3 V1.2 4 MB",
       "chip": "esp32s3",
       "flashMB": 4,
-      "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
-      "factorySHA256": "84f1c03ae46bebef9864cc09c50c0adcd27888c1341dea0476d104a760e8e5c2",
-      "otaSHA256": "1112534e5f8ff376a1acbf90f80a65a716f63218246cf856127a8fddfe225dc8",
+      "commit": "d82f00c2f43002e69ddb8dedf1b6cd9634a0c348",
+      "factorySHA256": "3cdeb548afeeadf7a8fbee5c3aac437f35f404c78ee3625ba972cef16261fd65",
+      "otaSHA256": "a1d3b37439ced0b6714faeb143c21fffe8e32fc22aa4b71176222cab59ab9c62",
       "bytes": 4128768,
       "spiffsOffset": 3997696,
       "otaSlot": true,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/igate/ttgo_lora32_t3s3_v1_2"
+      "path": "builds/46819099876-1/igate/ttgo_lora32_t3s3_v1_2"
     },
     {
       "project": "igate",
@@ -105,15 +105,15 @@
       "label": "LILYGO T-Beam V1.2",
       "chip": "esp32",
       "flashMB": 4,
-      "commit": "b4ea254fe5b928c5811ff192af4ee88ceeff05e9",
-      "factorySHA256": "da1d893700a9d29bd118899137dc2f4bc69752dbb82072e8599545b497145bd4",
-      "otaSHA256": "5db907d3552f52624ffdebab0043d8b33b39cbd19182a9efed85a8c865650da9",
+      "commit": "d82f00c2f43002e69ddb8dedf1b6cd9634a0c348",
+      "factorySHA256": "828ffe772cb47c8f4020d2c5f64505f21f6b50b48b12d54a478485d3d4f1519e",
+      "otaSHA256": "461000a4f6c681d2d5fbea61030a717cda1d63fd9a8cd36b0e50a8faadcb38e5",
       "bytes": 4128768,
       "spiffsOffset": 3997696,
       "otaSlot": true,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32",
-      "path": "builds/46234066357-1/igate/ttgo-t-beam-v1_2"
+      "path": "builds/46819099876-1/igate/ttgo-t-beam-v1_2"
     },
     {
       "project": "tracker",
@@ -121,15 +121,15 @@
       "label": "Heltec WiFi LoRa 32 V3/V3.1 + GPS",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "3784b9eb3b24c9ccc4c87f65a79213645ab787767b0bdfd74df14ea8e5a93a3d",
-      "otaSHA256": "af9e20494fbe48597d5f3dcd33bc51edd49d064cccac8de455dd75baf46cb75c",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "47beebc6c0b670cc459beace26112edf965ed595bea472dde40409af4cbb93a1",
+      "otaSHA256": "8fca28840c6e6b02bb044fcdf06ed1c6b669cf7d140b0f8bbf49dce779346dc3",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/tracker/heltec_wifi_lora_32_V3_GPS"
+      "path": "builds/46819099876-1/tracker/heltec_wifi_lora_32_V3_GPS"
     },
     {
       "project": "tracker",
@@ -137,15 +137,15 @@
       "label": "Heltec WiFi LoRa 32 V3/V3.1 TNC (no GPS)",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "5acaf05327f52e129e62878e89a9b78bcf2236886d8d2d01dabd78b48b999635",
-      "otaSHA256": "0de4846c963ce042a825218f5e1be3fbdfe007a88385180bf6d93eed0512161b",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "9f7a0ee52830b2a9087fed51d3ba4518d861891f88a0c2affc67d0088a7eed0f",
+      "otaSHA256": "5e88ff1925ec63ce976d877adaffe8bec9988d6e33ee90af6e9ba13b70af9601",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/tracker/heltec_wifi_lora_32_V3_TNC"
+      "path": "builds/46819099876-1/tracker/heltec_wifi_lora_32_V3_TNC"
     },
     {
       "project": "tracker",
@@ -153,15 +153,15 @@
       "label": "Heltec WiFi LoRa 32 V3.2 + GPS",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "eadaec13411d225d2410f954aa78d4a85a8bdf1ac06e0f86be6f360b2856c893",
-      "otaSHA256": "bb5a37de1c0aa9814abf23097523845f12274e7baf981c572d1194a39a5b6d50",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "b914c217749be6cf0ab3c989f7331db47c4986a87909bb0deaec0632e4ae54e3",
+      "otaSHA256": "802958609e1cf8529d34e36b266dfe16f8cd45d392140efc42694c8498e2e0a8",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/tracker/heltec_wifi_lora_32_V3_2_GPS"
+      "path": "builds/46819099876-1/tracker/heltec_wifi_lora_32_V3_2_GPS"
     },
     {
       "project": "tracker",
@@ -169,15 +169,15 @@
       "label": "Heltec WiFi LoRa 32 V3.2 TNC (no GPS)",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "6ebbb6cc6003b5dc7bb0c253e37f48a1b3355fb6883504958600bac2bd1a8f68",
-      "otaSHA256": "be047e8ba367cf68371ee853ddb92377e5041fad8d466e731976ad95c6c44646",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "7621b0f4c9fe151055e08dd87507b66643ff574e9cbf051863c7ac31a8d7694b",
+      "otaSHA256": "b85a538fbc11560bcc41d23084fe5c52b4006b97ed5763201d38170b29a90b77",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/tracker/heltec_wifi_lora_32_V3_2_TNC"
+      "path": "builds/46819099876-1/tracker/heltec_wifi_lora_32_V3_2_TNC"
     },
     {
       "project": "tracker",
@@ -185,15 +185,15 @@
       "label": "Heltec Wireless Tracker",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "1790f51ef7c303b80f246c372f166ca6018f41320681c96275957f5d929a346b",
-      "otaSHA256": "9bc62f17f5e50ae5400ac39bf80c2b6154afe40623502d2e5a719d5ec22f5f0e",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "8d697eaaaf00938f98fc93275343def24bbc67837b0076e95dc55be276a9c60b",
+      "otaSHA256": "a61313842f78e8b6297eb990791e33d35afacac86bf2d835c6db760ebe39f1d9",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/tracker/heltec_wireless_tracker"
+      "path": "builds/46819099876-1/tracker/heltec_wireless_tracker"
     },
     {
       "project": "tracker",
@@ -201,15 +201,15 @@
       "label": "Heltec Wireless Stick Lite V3 TNC",
       "chip": "esp32s3",
       "flashMB": 8,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "a793cee4b36930c67c9d723d009a883575aeb3c4dda9a8efbf09b6f0b6d78d98",
-      "otaSHA256": "fe5b16f4bb3cb0576d3741a2986ffe20fe4c57ec5e2e29b5ed3965b508bf19c1",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "823c24499ba3cae3178342548343be7bb6ce9b2296e5ab0485f656e2af449734",
+      "otaSHA256": "7a7f38fc744857ee018944d1f40114a37e47255f0120d1157a5b951e470133b1",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/tracker/heltec_wireless_stick_lite_v3_TNC"
+      "path": "builds/46819099876-1/tracker/heltec_wireless_stick_lite_v3_TNC"
     },
     {
       "project": "tracker",
@@ -217,15 +217,15 @@
       "label": "LILYGO LoRa32 V2.1 + GPS 433 MHz",
       "chip": "esp32",
       "flashMB": 4,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "9b3c61418e8ae27072aa20f2c1e5c38f63d89a5df0b0aeab37f55ac627f4f6b9",
-      "otaSHA256": "393a076af7fa103a330e81111a498555866cbc2c4fe916907af421dfb7258742",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "9e47798ec2d543c08a1c7f498ea211538b3dd556d3449d72182a6c47ff389219",
+      "otaSHA256": "84f0bd307cdde246fac6f6fc57e00ee87a42942ba19e650e6b195e12fea31a41",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32",
-      "path": "builds/46234066357-1/tracker/ttgo-lora32-v21_GPS"
+      "path": "builds/46819099876-1/tracker/ttgo-lora32-v21_GPS"
     },
     {
       "project": "tracker",
@@ -233,15 +233,15 @@
       "label": "LILYGO T3-S3 V1.2 + GPS 4 MB",
       "chip": "esp32s3",
       "flashMB": 4,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "7b70424e3fbe4f00b2dc3d00fc79563fb659cdc541b81fc33b4f3708e1f0c646",
-      "otaSHA256": "b2877ae67894e72b99c13d3d9971bc767e13a4811d05178e73dae09ceb077ddf",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "4b2a2754c23a2ddb7ddaf434014c0a7fdf64c0913a02710e277b28aeef0bbee6",
+      "otaSHA256": "2be42d282a28e4017ab05a88e1f5b3442ad5e1d2f3e26cf1f8d39c6970d5447d",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32-S3",
-      "path": "builds/46234066357-1/tracker/ttgo_lora32_t3s3_v1_2_GPS"
+      "path": "builds/46819099876-1/tracker/ttgo_lora32_t3s3_v1_2_GPS"
     },
     {
       "project": "tracker",
@@ -249,15 +249,15 @@
       "label": "LILYGO T-Beam V1.2",
       "chip": "esp32",
       "flashMB": 4,
-      "commit": "bb759ee31a071a8c43772f8cd4dfddc2bd088c02",
-      "factorySHA256": "881e0e51b23c5a8a36213458856097a17ed550f883e9cfcfea1c0dd37e564f71",
-      "otaSHA256": "ecbd56aa53e9407fe79b1292448632f09e624e2c1b7db70e45f7459ecccf0763",
+      "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+      "factorySHA256": "0491a9086ccd7b69b8ceca704de49669f598d392dd9c69319975fb8732ae07d2",
+      "otaSHA256": "65e5dec59adc5cbf6a56e5ce2f70ffb7fca9d7a642ebe2d94a9ff8737f4f3aee",
       "bytes": 4128768,
       "spiffsOffset": 3211264,
       "otaSlot": false,
       "status": "build-and-layout-checked",
       "chipFamily": "ESP32",
-      "path": "builds/46234066357-1/tracker/ttgo-t-beam-v1_2"
+      "path": "builds/46819099876-1/tracker/ttgo-t-beam-v1_2"
     }
   ]
 }
