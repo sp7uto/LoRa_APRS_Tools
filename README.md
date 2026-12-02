@@ -10,14 +10,14 @@ To niezależne repozytorium jest docelowym miejscem wspólnych narzędzi. Nie pr
 
 - Generator konfiguracji JSON: oryginalne CA2RXU i eksperymentalne forki SP7UTO, import i migracja, lokalna walidacja.
 - Programator USB: 16 środowisk, dokładny model i wariant, kontrola obrazu SHA-256, wymagane potwierdzenie kopii zapasowej.
-- Centralny workflow: odczyt konkretnych commitów obu gałęzi rozwojowych, kompilacja i kontrola rzeczywistej tablicy partycji, publikacja tylko poprawnych obrazów na osobnej gałęzi web-installer-assets.
-- GitHub Pages: main /docs. Aktywacja Pages i Wiki oraz fizyczne testy wymagają potwierdzenia. Do tego czasu stare adresy pozostają w użyciu.
+- Centralny workflow: odczyt konkretnych commitów obu gałęzi rozwojowych, kompilacja i kontrola rzeczywistej tablicy partycji, publikacja kompletu sprawdzonych obrazów na osobnej gałęzi web-installer-assets. Błąd jednego targetu zachowuje poprzedni katalog.
+- GitHub Pages: main /docs. Wdrożenie Pages i publikację Wiki potwierdzają przebiegi Actions. Testy sprzętowe są nadal otwarte.
 
 Pełne flashowanie może skasować całą pamięć. Nie używaj obrazu eksperymentalnego na jedynym działającym urządzeniu bez dwóch zgodnych kopii całego flash i kopii JSON. SHA-256 to kontrola integralności, nie podpis cyfrowy ani test sprzętowy.
 
 ## English
 
-Independent canonical home for shared tooling, not firmware source. iGate and Tracker retain their separate firmware repositories, CI and Wikis. JSON generator supports original CA2RXU and experimental SP7UTO configurations with explicit schema migration. Web Installer covers 16 build targets, exact board selection, SHA-256 and backup confirmation. Central CI resolves pinned source commits, checks actual compiled partition tables, publishes only successful packages on web-installer-assets. Pages uses main /docs; activation and hardware validation pending. Old addresses remain during migration.
+Independent canonical home for shared tooling, not firmware source. iGate and Tracker retain their separate firmware repositories, CI and Wikis. JSON generator supports original CA2RXU and experimental SP7UTO configurations with explicit schema migration. Web Installer covers 16 build targets, exact board selection, SHA-256 and backup confirmation. Central CI resolves pinned source commits, checks actual compiled partition tables, publishes the complete set on web-installer-assets. A failed board build preserves the previous catalog. Pages uses main /docs; Pages deployment and Wiki publication have succeeded. Board validation remains open.
 
 Factory installation may erase all flash. Verify two matching full flash backups and JSON before use. SHA-256 is integrity checking, not a signature or hardware certification.
 
