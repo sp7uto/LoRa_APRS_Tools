@@ -5,7 +5,8 @@ run=os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]
 rows=[]
 for b in boards:
     base=src/("web-"+b["project"]+"-"+b["target"])
-    if not (base/"metadata.json").is_file(): continue
+    if not (base/"metadata.json").is_file():
+        raise SystemExit(f"Missing package for {b['project']}/{b['target']}; retaining the published catalog")
     m=json.loads((base/"metadata.json").read_text())
     if any(m.get(k)!=v for k,v in b.items()) or m.get("status")!="build-and-layout-checked": raise ValueError("metadata mismatch")
     for n,k in [("factory.bin","factorySHA256"),("ota_update.bin","otaSHA256")]:
