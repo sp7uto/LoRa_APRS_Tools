@@ -1,0 +1,15 @@
+{
+  "project": "tracker",
+  "target": "ttgo-t-beam-v1_2",
+  "label": "LILYGO T-Beam V1.2",
+  "chip": "esp32",
+  "flashMB": 4,
+  "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+  "factorySHA256": "dd4e9da965c973edc3131e014bb73a08d5129f46c1b10895d26c156e7365d061",
+  "otaSHA256": "20b47a1fdc69d91ba43015df6627940c20d2118b127f037ce852869b5ede0dfc",
+  "bytes": 4128768,
+  "spiffsOffset": 3211264,
+  "otaSlot": false,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32"
+}

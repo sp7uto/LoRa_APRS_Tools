@@ -1,0 +1,15 @@
+{
+  "project": "tracker",
+  "target": "ttgo_lora32_t3s3_v1_2_GPS",
+  "label": "LILYGO T3-S3 V1.2 + GPS 4 MB",
+  "chip": "esp32s3",
+  "flashMB": 4,
+  "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+  "factorySHA256": "74bfd92f1d3599edd9f2c478e7d05dd8a0427c0e7388091660ace0c9d0ce9fd9",
+  "otaSHA256": "92d7de45394ff693ce089db2305e1f17979811a9593aee9f0c18086150af38c8",
+  "bytes": 4128768,
+  "spiffsOffset": 3211264,
+  "otaSlot": false,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32-S3"
+}

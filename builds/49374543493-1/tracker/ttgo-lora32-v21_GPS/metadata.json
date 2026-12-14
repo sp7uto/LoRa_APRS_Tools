@@ -1,0 +1,15 @@
+{
+  "project": "tracker",
+  "target": "ttgo-lora32-v21_GPS",
+  "label": "LILYGO LoRa32 V2.1 + GPS 433 MHz",
+  "chip": "esp32",
+  "flashMB": 4,
+  "commit": "73596a653b1a6eeb61e1d531a1ea6f89b36ee7f9",
+  "factorySHA256": "f0d27d6f91148ee5dc54392a28334a6638ec02b795ce07e36fcb3dcbfd93789c",
+  "otaSHA256": "d768b212d73fe772a7fbf5d6c4ebc4ae065677fc2c4c372d16de870d5f9e6a09",
+  "bytes": 4128768,
+  "spiffsOffset": 3211264,
+  "otaSlot": false,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32"
+}

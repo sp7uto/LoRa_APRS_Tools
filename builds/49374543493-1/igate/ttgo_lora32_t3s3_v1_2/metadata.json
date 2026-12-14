@@ -1,0 +1,15 @@
+{
+  "project": "igate",
+  "target": "ttgo_lora32_t3s3_v1_2",
+  "label": "LILYGO T3-S3 V1.2 4 MB",
+  "chip": "esp32s3",
+  "flashMB": 4,
+  "commit": "d82f00c2f43002e69ddb8dedf1b6cd9634a0c348",
+  "factorySHA256": "a59dcd08934f85b6f51e760a51dd2153c95be12f7bfc10bc07c3aeb6443b94f2",
+  "otaSHA256": "268f2d5dbce30fb8f8c4614d434f352a0dc6943023a6afe42def1730971aeffb",
+  "bytes": 4128768,
+  "spiffsOffset": 3997696,
+  "otaSlot": true,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32-S3"
+}
